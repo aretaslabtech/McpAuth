@@ -9,7 +9,7 @@ Librería C# reutilizable que implementa el estándar OAuth2 de Model Context Pr
 
 ### Constraints
 
-- **Auth server**: LogTo local — todos los flows OAuth2 se validan contra esta instancia
+- **Auth server**: LogTo — todos los flows OAuth2 se validan contra esta instancia. Accesible en https://auth.aretaslab.tech (reverse proxy: Cloudflare Tunnel / cloudflared). Admin: https://auth-admin.aretaslab.tech
 - **Estándar**: Debe seguir la especificación MCP OAuth2 (no inventar flows propios)
 - **Reutilizable**: La librería debe ser usable en cualquier servidor MCP futuro con mínima configuración
 <!-- GSD:project-end -->
@@ -44,12 +44,13 @@ Librería C# reutilizable que implementa el estándar OAuth2 de Model Context Pr
 ### Authorization Server (LogTo)
 | Technology | Version | Purpose | Why | Confidence |
 |------------|---------|---------|-----|------------|
-| LogTo | Local install | OAuth2/OIDC authorization server | Already deployed locally per project requirements. Supports OIDC Discovery at `<logto-url>/oidc/.well-known/openid-configuration`. | HIGH |
-- Discovery: `http://localhost:3001/oidc/.well-known/openid-configuration`
-- Authorization: `http://localhost:3001/oidc/auth`
-- Token: `http://localhost:3001/oidc/token`
-- JWKS: `http://localhost:3001/oidc/jwks`
-- Registration (DCR): Needs verification -- see Pitfalls section
+| LogTo | Remote (Cloudflare Tunnel) | OAuth2/OIDC authorization server | Deployed and accessible remotely via Cloudflare Tunnel (cloudflared). Reverse proxy: Cloudflare Tunnel. Supports OIDC Discovery at `<logto-url>/oidc/.well-known/openid-configuration`. | HIGH |
+- Discovery: `https://auth.aretaslab.tech/oidc/.well-known/openid-configuration`
+- Authorization: `https://auth.aretaslab.tech/oidc/auth`
+- Token: `https://auth.aretaslab.tech/oidc/token`
+- JWKS: `https://auth.aretaslab.tech/oidc/jwks`
+- Admin: `https://auth-admin.aretaslab.tech` (LogTo admin console)
+- Registration (DCR): `https://auth.aretaslab.tech/oidc/reg` (endpoint exists — spike in Phase 1 verifies anonymous support)
 ### Supporting Libraries
 | Library | NuGet Package | Purpose | When to Use | Confidence |
 |---------|---------------|---------|-------------|------------|
