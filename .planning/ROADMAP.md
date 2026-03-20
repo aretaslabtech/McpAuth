@@ -28,11 +28,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Both projects target .NET 9 and reference the MCP SDK NuGet packages (prerelease)
   3. A spike document exists confirming whether LogTo supports anonymous DCR (RFC 7591) with evidence from a real request to the LogTo instance
   4. If DCR is not supported anonymously, a documented alternative strategy exists (Management API or manual registration)
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
+- [ ] 01-01-PLAN.md — Scaffold .NET 9 solution with McpAuth, DiceServer, and McpAuth.Tests projects wired to MCP SDK
+- [ ] 01-02-PLAN.md — Execute DCR spike against LogTo and document anonymous DCR support with real HTTP evidence
 
 ### Phase 2: Discovery, Token Validation, and DI
 **Goal**: The library validates JWT tokens from LogTo, exposes OAuth2 metadata endpoints, and provides a clean DI registration surface
@@ -87,7 +87,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation and DCR Spike | 0/TBD | Not started | - |
+| 1. Foundation and DCR Spike | 0/2 | Planning complete | - |
 | 2. Discovery, Token Validation, and DI | 0/TBD | Not started | - |
 | 3. Tool-Level Authorization and DCR Implementation | 0/TBD | Not started | - |
 | 4. Demo Server and End-to-End Validation | 0/TBD | Not started | - |
