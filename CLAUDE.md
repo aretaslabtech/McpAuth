@@ -9,7 +9,7 @@ Librería C# reutilizable que implementa el estándar OAuth2 de Model Context Pr
 
 ### Constraints
 
-- **Auth server**: LogTo — todos los flows OAuth2 se validan contra esta instancia. Accesible en https://auth.aretaslab.tech (reverse proxy: Cloudflare Tunnel / cloudflared). Admin: https://auth-admin.aretaslab.tech
+- **Auth server**: Keycloak — reemplaza a LogTo (que no soporta DCR anónimo). Dev y producción usan el mismo servidor. Docker: `quay.io/keycloak/keycloak:latest`. Inicio rápido dev: `start-dev`. **Gotcha crítico:** la política "Trusted Hosts" bloquea DCR anónimo por defecto — debe eliminarse vía Admin API al provisionar el realm.
 - **Estándar**: Debe seguir la especificación MCP OAuth2 (no inventar flows propios)
 - **Reutilizable**: La librería debe ser usable en cualquier servidor MCP futuro con mínima configuración
 <!-- GSD:project-end -->
@@ -38,19 +38,50 @@ Librería C# reutilizable que implementa el estándar OAuth2 de Model Context Pr
 | Library | Why Not |
 |---------|---------|
 | `IdentityModel` | Unnecessary. ASP.NET Core's built-in JWT Bearer handler + OIDC discovery does everything needed. IdentityModel adds complexity without benefit here. |
-| `Duende.IdentityServer` | This is an authorization *server* framework. We already have LogTo as the auth server. Completely wrong tool. |
+| `Duende.IdentityServer` | This is an authorization *server* framework. We already have Keycloak as the auth server. Completely wrong tool. |
 | Token introspection via HTTP | The TypeScript/Python MCP samples use introspection because those ecosystems lack built-in JWT validation. C# has excellent built-in JWT validation via `Microsoft.IdentityModel.Tokens`. Use that instead -- it's faster (no network call per request) and the official C# sample demonstrates this pattern. |
 | `Microsoft.Identity.Web` | Designed for Azure AD/Entra ID integration. LogTo is not Azure AD. Using this would fight the framework. |
-### Authorization Server (LogTo)
+### Authorization Server (Keycloak)
 | Technology | Version | Purpose | Why | Confidence |
 |------------|---------|---------|-----|------------|
-| LogTo | Remote (Cloudflare Tunnel) | OAuth2/OIDC authorization server | Deployed and accessible remotely via Cloudflare Tunnel (cloudflared). Reverse proxy: Cloudflare Tunnel. Supports OIDC Discovery at `<logto-url>/oidc/.well-known/openid-configuration`. | HIGH |
-- Discovery: `https://auth.aretaslab.tech/oidc/.well-known/openid-configuration`
-- Authorization: `https://auth.aretaslab.tech/oidc/auth`
-- Token: `https://auth.aretaslab.tech/oidc/token`
-- JWKS: `https://auth.aretaslab.tech/oidc/jwks`
-- Admin: `https://auth-admin.aretaslab.tech` (LogTo admin console)
-- Registration (DCR): `https://auth.aretaslab.tech/oidc/reg` (endpoint exists — spike in Phase 1 verifies anonymous support)
+| Keycloak | latest | OAuth2/OIDC authorization server | Soporta DCR anónimo (RFC 7591), JWT Bearer nativo, Admin REST API madura para sincronizar estado de suscripción Stripe. Usado en dev y producción — un solo sistema. | HIGH |
+
+**Docker (dev):**
+```bash
+docker run -d -p 8080:8080 \
+  -e KC_BOOTSTRAP_ADMIN_USERNAME=admin \
+  -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
+  quay.io/keycloak/keycloak:latest start-dev
+```
+
+**Endpoints (realm `master` en dev local):**
+- Discovery: `http://localhost:8080/realms/master/.well-known/openid-configuration`
+- Authorization: `http://localhost:8080/realms/master/protocol/openid-connect/auth`
+- Token: `http://localhost:8080/realms/master/protocol/openid-connect/token`
+- JWKS: `http://localhost:8080/realms/master/protocol/openid-connect/certs`
+- DCR: `http://localhost:8080/realms/master/clients-registrations/openid-connect`
+- Admin API: `http://localhost:8080/admin/realms/master`
+
+**Setup obligatorio post-arranque:** eliminar la política "Trusted Hosts" del endpoint de registro anónimo:
+```bash
+# 1. Obtener admin token
+ADMIN_TOKEN=$(curl -s -X POST http://localhost:8080/realms/master/protocol/openid-connect/token \
+  -d "client_id=admin-cli&username=admin&password=admin&grant_type=password" | jq -r '.access_token')
+
+# 2. Obtener ID de la política Trusted Hosts
+POLICY_ID=$(curl -s -H "Authorization: Bearer $ADMIN_TOKEN" \
+  "http://localhost:8080/admin/realms/master/components?type=org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy" \
+  | jq -r '.[] | select(.name=="Trusted Hosts" and .subType=="anonymous") | .id')
+
+# 3. Eliminar la política
+curl -X DELETE -H "Authorization: Bearer $ADMIN_TOKEN" \
+  "http://localhost:8080/admin/realms/master/components/$POLICY_ID"
+```
+
+**Por qué se eligió Keycloak sobre las alternativas:**
+- LogTo: no soporta DCR anónimo (RFC 7591) — confirmado en `docs/spikes/dcr-logto-spike.md`
+- Casdoor: DCR funciona out-of-the-box pero demasiado nuevo para producción SaaS
+- Keycloak: maduro, Admin API confiable para sync con Stripe webhooks (subscription → rol `subscriber`)
 ### Supporting Libraries
 | Library | NuGet Package | Purpose | When to Use | Confidence |
 |---------|---------------|---------|-------------|------------|
@@ -62,17 +93,16 @@ Librería C# reutilizable que implementa el estándar OAuth2 de Model Context Pr
 ### Project Structure
 | Project | Type | Purpose |
 |---------|------|---------|
-| `McpOAuth2.Core` | Class Library (netstandard2.0 + net9.0) | Reusable OAuth2 library -- the main deliverable |
-| `McpOAuth2.AspNetCore` | Class Library (net9.0) | ASP.NET Core integration (middleware, DI extensions) |
-| `McpOAuth2.Demo` | ASP.NET Core Web App (net9.0) | The dice MCP server demo |
-| `McpOAuth2.Tests` | xUnit test project (net9.0) | Tests |
+| `McpAuth` | Class Library (net9.0) | Reusable OAuth2 library -- the main deliverable |
+| `DiceServer` | ASP.NET Core Web App (net9.0) | The dice MCP server demo |
+| `McpAuth.Tests` | xUnit test project (net9.0) | Tests |
 ## Alternatives Considered
 | Category | Recommended | Alternative | Why Not |
 |----------|-------------|-------------|---------|
 | MCP SDK | Official `ModelContextProtocol` | Build from scratch over JSON-RPC | The official SDK is Tier 1, actively maintained, and has ASP.NET Core auth integration built in. Rolling your own would be months of wasted effort. |
 | HTTP Framework | ASP.NET Core Minimal APIs | Kestrel raw, Carter, gRPC | The MCP SDK's `WithHttpTransport()` integrates with ASP.NET Core's middleware pipeline. Fighting this would be counterproductive. |
 | .NET Version | .NET 9 | .NET 8 LTS | Both work (SDK requires 8+). .NET 9 is current and the demo is not a long-lived production service. |
-| Auth server | LogTo (given) | Keycloak | Keycloak is what the official MCP tutorial uses. If LogTo's DCR support proves insufficient, Keycloak is the proven fallback. |
+| Auth server | Keycloak | LogTo, Casdoor | LogTo no soporta DCR anónimo (spike Phase 1). Casdoor viable pero inmaduro para SaaS producción. Keycloak elegido para dev y prod. |
 | JSON | System.Text.Json | Newtonsoft.Json | System.Text.Json is the default for ASP.NET Core and the MCP SDK. Adding Newtonsoft would create serialization conflicts. |
 | Token validation | JWT Bearer (local validation) | Token introspection (remote call) | Local JWT validation is faster, doesn't require storing server credentials, and is what the official C# MCP auth sample uses. |
 ## Installation
@@ -91,7 +121,8 @@ Librería C# reutilizable que implementa el estándar OAuth2 de Model Context Pr
 - [MCP Authorization tutorial - C# tab](https://modelcontextprotocol.io/docs/tutorials/security/authorization) - Complete auth sample with ASP.NET Core JWT Bearer + MCP auth middleware (HIGH confidence)
 - [Official C# MCP Auth sample](https://github.com/localden/min-cs-mcp-auth) - Referenced in official docs (HIGH confidence)
 - [MCP Authorization specification](https://modelcontextprotocol.io/specification/draft/basic/authorization) - RFC 9728, RFC 7591, OAuth 2.1 flow (HIGH confidence)
-- LogTo OIDC endpoints - Based on standard OIDC patterns, not directly verified (LOW confidence for DCR specifically)
+- Keycloak DCR spike - evidencia HTTP real en `docs/spikes/dcr-alternatives-spike.md` (HIGH confidence)
+- LogTo DCR spike - confirmado NO soporta DCR en `docs/spikes/dcr-logto-spike.md`
 <!-- GSD:stack-end -->
 
 <!-- GSD:conventions-start source:CONVENTIONS.md -->
