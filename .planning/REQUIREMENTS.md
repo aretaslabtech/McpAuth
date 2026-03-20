@@ -7,9 +7,9 @@
 
 ### Infraestructura
 
-- [ ] **INFRA-01**: La solución está estructurada como dos proyectos: librería (`McpAuth`) y demo server (`DiceServer`)
-- [ ] **INFRA-02**: El proyecto usa .NET 9 como target framework
-- [ ] **INFRA-03**: La librería referencia `ModelContextProtocol` y `ModelContextProtocol.AspNetCore` (NuGet prerelease)
+- [x] **INFRA-01**: La solución está estructurada como dos proyectos: librería (`McpAuth`) y demo server (`DiceServer`)
+- [x] **INFRA-02**: El proyecto usa .NET 9 como target framework
+- [x] **INFRA-03**: La librería referencia `ModelContextProtocol` y `ModelContextProtocol.AspNetCore` (NuGet prerelease)
 
 ### Discovery y Metadata
 
@@ -86,9 +86,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| INFRA-01 | Phase 1 | Pending |
-| INFRA-02 | Phase 1 | Pending |
-| INFRA-03 | Phase 1 | Pending |
+| INFRA-01 | Phase 1 | Complete |
+| INFRA-02 | Phase 1 | Complete |
+| INFRA-03 | Phase 1 | Complete |
 | DCR-01 | Phase 1 | Pending |
 | DISC-01 | Phase 2 | Pending |
 | DISC-02 | Phase 2 | Pending |

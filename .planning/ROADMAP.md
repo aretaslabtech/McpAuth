@@ -31,7 +31,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 2 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Scaffold .NET 9 solution with McpAuth, DiceServer, and McpAuth.Tests projects wired to MCP SDK
+- [x] 01-01-PLAN.md — Scaffold .NET 9 solution with McpAuth, DiceServer, and McpAuth.Tests projects wired to MCP SDK
 - [ ] 01-02-PLAN.md — Execute DCR spike against LogTo and document anonymous DCR support with real HTTP evidence
 
 ### Phase 2: Discovery, Token Validation, and DI
