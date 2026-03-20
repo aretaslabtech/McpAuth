@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-03-20)
 Phase: 1 of 4 (Foundation and DCR Spike)
 Plan: 0 of TBD in current phase
 Status: Ready to plan
-Last activity: 2026-03-20 -- Roadmap created
+Last activity: 2026-03-20 - Completed quick task 260320-up3: Update CLAUDE.md LogTo endpoints and reverse proxy
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -71,6 +71,12 @@ None yet.
 
 - LogTo DCR anonymous support is LOW confidence -- must be resolved first task of Phase 1
 - MCP C# SDK tool dispatch interceptor API is LOW confidence -- must be verified hands-on in Phase 1
+
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 260320-up3 | Update CLAUDE.md LogTo endpoints and reverse proxy | 2026-03-20 | b0e5057 | [260320-up3-update-claude-md-logto-endpoints-and-rev](.planning/quick/260320-up3-update-claude-md-logto-endpoints-and-rev/) |
 
 ## Session Continuity
 
