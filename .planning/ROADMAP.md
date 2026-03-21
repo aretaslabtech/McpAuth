@@ -51,20 +51,20 @@ Plans:
 - [x] 01.1-02-PLAN.md — Deploy on VPS, configure Cloudflare Tunnel, provision mcp-dice realm, verify acceptance criteria
 
 ### Phase 2: Discovery, Token Validation, and DI
-**Goal**: The library validates JWT tokens from LogTo, exposes OAuth2 metadata endpoints, and provides a clean DI registration surface
+**Goal**: The McpAuth library validates JWT tokens from Keycloak, exposes the OAuth2 Protected Resource Metadata endpoint, auto-discovers Authorization Server metadata, and provides a clean DI surface via AddMcpOAuth2() and MapMcpOAuth2Metadata()
 **Depends on**: Phase 1
 **Requirements**: DISC-01, DISC-02, DISC-03, TOKEN-01, TOKEN-02, TOKEN-03, TOKEN-04, TOKEN-05, DI-01, DI-02, DI-03
 **Success Criteria** (what must be TRUE):
-  1. A GET request to `/.well-known/oauth-protected-resource` returns valid JSON with the authorization_server URL pointing to LogTo
-  2. The library automatically discovers Authorization Server metadata (token endpoint, JWKS URI, etc.) from the configured LogTo URL without hardcoded endpoints
-  3. A request with a valid JWT from LogTo passes validation; a request with an expired, wrong-issuer, wrong-audience, or tampered token is rejected
+  1. A GET request to `/.well-known/oauth-protected-resource` returns valid JSON with the authorization_server URL pointing to Keycloak
+  2. The library automatically discovers Authorization Server metadata (token endpoint, JWKS URI, etc.) from the configured Keycloak URL without hardcoded endpoints
+  3. A request with a valid JWT from Keycloak passes validation; a request with an expired, wrong-issuer, wrong-audience, or tampered token is rejected
   4. JWKS keys are cached and the library handles key rotation without restart
-  5. A developer can configure the library with a single `AddMcpOAuth2(options => ...)` call specifying only the LogTo URL as minimum configuration
-**Plans**: TBD
+  5. A developer can configure the library with a single `AddMcpOAuth2(options => ...)` call specifying only the AuthServerUrl and Audience as minimum configuration
+**Plans**: 2 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
+- [ ] 02-01-PLAN.md — Core DI surface: McpAuthOptions, IMcpOAuth2Builder, AddMcpOAuth2() with JWT Bearer + MCP auth, unit tests
+- [ ] 02-02-PLAN.md — MapMcpOAuth2Metadata(), DiceServer wiring, integration tests for PRM endpoint and JWKS cache
 
 ### Phase 3: Tool-Level Authorization and DCR Implementation
 **Goal**: Individual MCP tools can be marked as protected with an attribute, and the library enforces token and scope requirements at tool dispatch time, plus DCR is implemented (or documented as manual) based on the Phase 1 spike
@@ -105,6 +105,6 @@ Phases execute in numeric order: 1 -> 01.1 -> 2 -> 3 -> 4
 |-------|----------------|--------|-----------|
 | 1. Foundation and DCR Spike | 0/2 | Planning complete | - |
 | 01.1. Keycloak + Cloudflare Tunnel | 2/2 | Complete    | 2026-03-21 |
-| 2. Discovery, Token Validation, and DI | 0/TBD | Not started | - |
+| 2. Discovery, Token Validation, and DI | 0/2 | Planning complete | - |
 | 3. Tool-Level Authorization and DCR Implementation | 0/TBD | Not started | - |
 | 4. Demo Server and End-to-End Validation | 0/TBD | Not started | - |
