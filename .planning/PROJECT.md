@@ -12,7 +12,7 @@ Un desarrollador que crea un nuevo servidor MCP solo tiene que preocuparse por l
 
 ### Validated
 
-(None yet — ship to validate)
+- [x] **Keycloak como authorization server** — corriendo en VPS productivo, accesible en `https://auth.aretaslab.tech` via Cloudflare Tunnel. Realm `mcp-dice` con DCR anónimo habilitado. *Validado en Phase 01.1*
 
 ### Active
 
@@ -41,7 +41,7 @@ Un desarrollador que crea un nuevo servidor MCP solo tiene que preocuparse por l
 
 ## Constraints
 
-- **Auth server**: LogTo local — todos los flows OAuth2 se validan contra esta instancia
+- **Auth server**: Keycloak en VPS (`https://auth.aretaslab.tech`) — reemplaza LogTo. Realm `mcp-dice` con DCR anónimo habilitado.
 - **Estándar**: Debe seguir la especificación MCP OAuth2 (no inventar flows propios)
 - **Reutilizable**: La librería debe ser usable en cualquier servidor MCP futuro con mínima configuración
 
@@ -49,7 +49,7 @@ Un desarrollador que crea un nuevo servidor MCP solo tiene que preocuparse por l
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| LogTo como authorization server | Ya instalado en la máquina, implementa el estándar | — Pending |
+| Keycloak como authorization server | LogTo no soporta DCR anónimo (RFC 7591). Keycloak sí, y tiene Admin API madura para sync con Stripe. | ✓ Phase 01.1 |
 | Librería separada del servidor demo | Permite reutilización en futuros MCPs | — Pending |
 | Demo con tools de dados | Caso simple que aísla la complejidad de auth | — Pending |
 
@@ -64,4 +64,4 @@ Este documento evoluciona en cada transición de fase.
 4. ¿Decisiones que registrar? → Agregar a Key Decisions
 
 ---
-*Last updated: 2026-03-20 after initialization*
+*Last updated: 2026-03-21 after Phase 01.1 — Keycloak + Cloudflare Tunnel live*
