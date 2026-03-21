@@ -13,7 +13,7 @@ This roadmap delivers a reusable C# library that abstracts MCP OAuth2 authentica
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [ ] **Phase 1: Foundation and DCR Spike** - Project skeleton, .NET 9 setup, MCP SDK wiring, and DCR feasibility spike against LogTo
-- [ ] **Phase 01.1: Provisionar Keycloak + Cloudflare Tunnel para auth.aretaslab.tech** (INSERTED) - Deploy Keycloak on VPS, expose via Cloudflare Tunnel, create mcp-dice realm with anonymous DCR
+- [x] **Phase 01.1: Provisionar Keycloak + Cloudflare Tunnel para auth.aretaslab.tech** (INSERTED) - Deploy Keycloak on VPS, expose via Cloudflare Tunnel, create mcp-dice realm with anonymous DCR (completed 2026-03-21)
 - [ ] **Phase 2: Discovery, Token Validation, and DI** - Metadata endpoints, JWT validation with JWKS caching, and the library's public DI surface
 - [ ] **Phase 3: Tool-Level Authorization and DCR Implementation** - McpAuthorize attribute, scope enforcement, auth context, and DCR flow based on spike results
 - [ ] **Phase 4: Demo Server and End-to-End Validation** - Complete dice server with public and protected tools, full OAuth2 flow validated with a real MCP client
@@ -44,11 +44,11 @@ Plans:
   1. `curl https://auth.aretaslab.tech/realms/mcp-dice/.well-known/openid-configuration | jq .registration_endpoint` returns a URL (not null)
   2. Anonymous DCR POST to the registration_endpoint returns HTTP 201
   3. Data persists after `docker compose restart`
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 
 Plans:
 - [x] 01.1-01-PLAN.md — Create docker-compose.yml, .env.example, .gitignore update, and provisioning runbook
-- [ ] 01.1-02-PLAN.md — Deploy on VPS, configure Cloudflare Tunnel, provision mcp-dice realm, verify acceptance criteria
+- [x] 01.1-02-PLAN.md — Deploy on VPS, configure Cloudflare Tunnel, provision mcp-dice realm, verify acceptance criteria
 
 ### Phase 2: Discovery, Token Validation, and DI
 **Goal**: The library validates JWT tokens from LogTo, exposes OAuth2 metadata endpoints, and provides a clean DI registration surface
@@ -104,7 +104,7 @@ Phases execute in numeric order: 1 -> 01.1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation and DCR Spike | 0/2 | Planning complete | - |
-| 01.1. Keycloak + Cloudflare Tunnel | 1/2 | In Progress|  |
+| 01.1. Keycloak + Cloudflare Tunnel | 2/2 | Complete   | 2026-03-21 |
 | 2. Discovery, Token Validation, and DI | 0/TBD | Not started | - |
 | 3. Tool-Level Authorization and DCR Implementation | 0/TBD | Not started | - |
 | 4. Demo Server and End-to-End Validation | 0/TBD | Not started | - |

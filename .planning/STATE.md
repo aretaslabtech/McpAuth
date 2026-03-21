@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 01.1-01-PLAN.md
-last_updated: "2026-03-21T18:38:51.798Z"
+stopped_at: Completed 01.1-02-PLAN.md
+last_updated: "2026-03-21T20:08:51.509Z"
 progress:
   total_phases: 5
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 4
-  completed_plans: 3
+  completed_plans: 4
 ---
 
 # Project State
@@ -48,6 +48,7 @@ Plan: 2 of 2
 *Updated after each plan completion*
 | Phase 01 P01 | 5min | 1 tasks | 9 files |
 | Phase 01.1 P01 | 2min | 2 tasks | 4 files |
+| Phase 01.1 P02 | 1min | 2 tasks | 0 files |
 
 ## Accumulated Context
 
@@ -61,6 +62,8 @@ Recent decisions affecting current work:
 - [Phase 01]: ModelContextProtocol.AspNetCore conditionally referenced for net9.0 only (does not support netstandard2.0)
 - [Phase 01]: Solution file manually written with deterministic GUIDs (dotnet CLI unavailable in sandbox)
 - [Phase 01.1]: KC_HOSTNAME set to full URL https://auth.aretaslab.tech for correct OIDC discovery behind Cloudflare Tunnel
+- [Phase 01.1]: auth.aretaslab.tech established as canonical issuer URL for all phases
+- [Phase 01.1]: Realm mcp-dice with Trusted Hosts removed enables anonymous DCR (RFC 7591)
 
 ### Roadmap Evolution
 
@@ -83,6 +86,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-21T18:38:51.793Z
-Stopped at: Completed 01.1-01-PLAN.md
+Last session: 2026-03-21T20:08:51.505Z
+Stopped at: Completed 01.1-02-PLAN.md
 Resume file: None
