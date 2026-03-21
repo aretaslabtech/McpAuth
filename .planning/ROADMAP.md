@@ -104,7 +104,7 @@ Phases execute in numeric order: 1 -> 01.1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation and DCR Spike | 0/2 | Planning complete | - |
-| 01.1. Keycloak + Cloudflare Tunnel | 2/2 | Complete   | 2026-03-21 |
+| 01.1. Keycloak + Cloudflare Tunnel | 2/2 | Complete    | 2026-03-21 |
 | 2. Discovery, Token Validation, and DI | 0/TBD | Not started | - |
 | 3. Tool-Level Authorization and DCR Implementation | 0/TBD | Not started | - |
 | 4. Demo Server and End-to-End Validation | 0/TBD | Not started | - |
