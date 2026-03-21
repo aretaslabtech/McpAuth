@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 01-01-PLAN.md
-last_updated: "2026-03-20T23:29:22.277Z"
+stopped_at: Completed 01.1-01-PLAN.md
+last_updated: "2026-03-21T18:38:51.798Z"
 progress:
-  total_phases: 4
+  total_phases: 5
   completed_phases: 1
-  total_plans: 2
-  completed_plans: 2
+  total_plans: 4
+  completed_plans: 3
 ---
 
 # Project State
@@ -19,12 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-20)
 
 **Core value:** Un desarrollador que crea un nuevo servidor MCP solo tiene que preocuparse por la logica de sus tools -- la autenticacion OAuth2 completa ya esta resuelta en la libreria.
-**Current focus:** Phase 01 — foundation-and-dcr-spike
+**Current focus:** Phase 01.1 — provisionar-keycloak-cloudflare-tunnel-para-auth-aretaslab-tech
 
 ## Current Position
 
-Phase: 2
-Plan: Not started
+Phase: 01.1 (provisionar-keycloak-cloudflare-tunnel-para-auth-aretaslab-tech) — EXECUTING
+Plan: 2 of 2
 
 ## Performance Metrics
 
@@ -47,6 +47,7 @@ Plan: Not started
 
 *Updated after each plan completion*
 | Phase 01 P01 | 5min | 1 tasks | 9 files |
+| Phase 01.1 P01 | 2min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -59,6 +60,11 @@ Recent decisions affecting current work:
 - [Roadmap]: DCR spike placed in Phase 1 as a blocker-resolution task before library implementation begins
 - [Phase 01]: ModelContextProtocol.AspNetCore conditionally referenced for net9.0 only (does not support netstandard2.0)
 - [Phase 01]: Solution file manually written with deterministic GUIDs (dotnet CLI unavailable in sandbox)
+- [Phase 01.1]: KC_HOSTNAME set to full URL https://auth.aretaslab.tech for correct OIDC discovery behind Cloudflare Tunnel
+
+### Roadmap Evolution
+
+- Phase 01.1 inserted after Phase 1: Provisionar Keycloak + Cloudflare Tunnel para auth.aretaslab.tech (URGENT)
 
 ### Pending Todos
 
@@ -77,6 +83,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-20T22:43:22.878Z
-Stopped at: Completed 01-01-PLAN.md
+Last session: 2026-03-21T18:38:51.793Z
+Stopped at: Completed 01.1-01-PLAN.md
 Resume file: None

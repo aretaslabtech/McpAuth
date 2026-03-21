@@ -44,10 +44,10 @@ Plans:
   1. `curl https://auth.aretaslab.tech/realms/mcp-dice/.well-known/openid-configuration | jq .registration_endpoint` returns a URL (not null)
   2. Anonymous DCR POST to the registration_endpoint returns HTTP 201
   3. Data persists after `docker compose restart`
-**Plans:** 2 plans
+**Plans:** 1/2 plans executed
 
 Plans:
-- [ ] 01.1-01-PLAN.md — Create docker-compose.yml, .env.example, .gitignore update, and provisioning runbook
+- [x] 01.1-01-PLAN.md — Create docker-compose.yml, .env.example, .gitignore update, and provisioning runbook
 - [ ] 01.1-02-PLAN.md — Deploy on VPS, configure Cloudflare Tunnel, provision mcp-dice realm, verify acceptance criteria
 
 ### Phase 2: Discovery, Token Validation, and DI
@@ -104,7 +104,7 @@ Phases execute in numeric order: 1 -> 01.1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation and DCR Spike | 0/2 | Planning complete | - |
-| 01.1. Keycloak + Cloudflare Tunnel | 0/2 | Planning complete | - |
+| 01.1. Keycloak + Cloudflare Tunnel | 1/2 | In Progress|  |
 | 2. Discovery, Token Validation, and DI | 0/TBD | Not started | - |
 | 3. Tool-Level Authorization and DCR Implementation | 0/TBD | Not started | - |
 | 4. Demo Server and End-to-End Validation | 0/TBD | Not started | - |
