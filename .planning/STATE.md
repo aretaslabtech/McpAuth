@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 01.1-02-PLAN.md
-last_updated: "2026-03-21T20:13:04.629Z"
+stopped_at: Completed 02-01-PLAN.md
+last_updated: "2026-03-21T20:39:10.803Z"
 progress:
   total_phases: 5
   completed_phases: 2
-  total_plans: 4
-  completed_plans: 4
+  total_plans: 6
+  completed_plans: 5
 ---
 
 # Project State
@@ -19,12 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-20)
 
 **Core value:** Un desarrollador que crea un nuevo servidor MCP solo tiene que preocuparse por la logica de sus tools -- la autenticacion OAuth2 completa ya esta resuelta en la libreria.
-**Current focus:** Phase 01.1 — provisionar-keycloak-cloudflare-tunnel-para-auth-aretaslab-tech
+**Current focus:** Phase 02 — discovery-token-validation-di
 
 ## Current Position
 
-Phase: 02
-Plan: Not started
+Phase: 02 (discovery-token-validation-di) — EXECUTING
+Plan: 2 of 2
 
 ## Performance Metrics
 
@@ -49,6 +49,7 @@ Plan: Not started
 | Phase 01 P01 | 5min | 1 tasks | 9 files |
 | Phase 01.1 P01 | 2min | 2 tasks | 4 files |
 | Phase 01.1 P02 | 1min | 2 tasks | 0 files |
+| Phase 02 P01 | 6min | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -64,6 +65,9 @@ Recent decisions affecting current work:
 - [Phase 01.1]: KC_HOSTNAME set to full URL https://auth.aretaslab.tech for correct OIDC discovery behind Cloudflare Tunnel
 - [Phase 01.1]: auth.aretaslab.tech established as canonical issuer URL for all phases
 - [Phase 01.1]: Realm mcp-dice with Trusted Hosts removed enables anonymous DCR (RFC 7591)
+- [Phase 02]: ProtectedResourceMetadata uses string properties (not Uri) matching MCP SDK 1.1.0 types
+- [Phase 02]: Test project uses Microsoft.NET.Sdk.Web to access ASP.NET Core shared framework types
+- [Phase 02]: JwtBearer NuGet package required explicitly (not included in FrameworkReference Microsoft.AspNetCore.App)
 
 ### Roadmap Evolution
 
@@ -86,6 +90,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-21T20:08:51.505Z
-Stopped at: Completed 01.1-02-PLAN.md
+Last session: 2026-03-21T20:39:10.799Z
+Stopped at: Completed 02-01-PLAN.md
 Resume file: None

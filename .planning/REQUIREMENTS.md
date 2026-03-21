@@ -15,14 +15,14 @@
 
 - [ ] **DISC-01**: La librería expone automáticamente el endpoint `/.well-known/oauth-protected-resource` (RFC 9728) cuando se llama `MapMcpOAuth2Metadata()`
 - [ ] **DISC-02**: El endpoint PRM incluye el `authorization_server` apuntando a LogTo
-- [ ] **DISC-03**: La librería descubre automáticamente los metadatos del Authorization Server (RFC 8414) desde la URL de LogTo configurada
+- [x] **DISC-03**: La librería descubre automáticamente los metadatos del Authorization Server (RFC 8414) desde la URL de LogTo configurada
 
 ### Validación de Tokens
 
-- [ ] **TOKEN-01**: La librería valida tokens JWT localmente (sin llamar al auth server) usando JWKS del Authorization Server
-- [ ] **TOKEN-02**: La validación verifica `iss` (issuer), `aud` (audience), `exp` (expiración) y firma criptográfica
-- [ ] **TOKEN-03**: La validación de `aud` es obligatoria y explícita (no usa el default inseguro de Microsoft.IdentityModel)
-- [ ] **TOKEN-04**: El ClockSkew se configura explícitamente (no usar el default de 5 minutos)
+- [x] **TOKEN-01**: La librería valida tokens JWT localmente (sin llamar al auth server) usando JWKS del Authorization Server
+- [x] **TOKEN-02**: La validación verifica `iss` (issuer), `aud` (audience), `exp` (expiración) y firma criptográfica
+- [x] **TOKEN-03**: La validación de `aud` es obligatoria y explícita (no usa el default inseguro de Microsoft.IdentityModel)
+- [x] **TOKEN-04**: El ClockSkew se configura explícitamente (no usar el default de 5 minutos)
 - [ ] **TOKEN-05**: Las claves JWKS se cachean y se rotan automáticamente cuando cambian
 
 ### Autorización por Tool
@@ -43,8 +43,8 @@
 
 ### DI y Configuración
 
-- [ ] **DI-01**: La librería se configura con una sola llamada `AddMcpOAuth2(options => ...)` en el `Program.cs`
-- [ ] **DI-02**: La configuración mínima requerida es solo la URL del Authorization Server (LogTo)
+- [x] **DI-01**: La librería se configura con una sola llamada `AddMcpOAuth2(options => ...)` en el `Program.cs`
+- [x] **DI-02**: La configuración mínima requerida es solo la URL del Authorization Server (LogTo)
 - [ ] **DI-03**: La librería provee la llamada `MapMcpOAuth2Metadata()` para registrar los endpoints de discovery
 
 ### Demo Server (Dados)
@@ -92,14 +92,14 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DCR-01 | Phase 1 | Pending |
 | DISC-01 | Phase 2 | Pending |
 | DISC-02 | Phase 2 | Pending |
-| DISC-03 | Phase 2 | Pending |
-| TOKEN-01 | Phase 2 | Pending |
-| TOKEN-02 | Phase 2 | Pending |
-| TOKEN-03 | Phase 2 | Pending |
-| TOKEN-04 | Phase 2 | Pending |
+| DISC-03 | Phase 2 | Complete |
+| TOKEN-01 | Phase 2 | Complete |
+| TOKEN-02 | Phase 2 | Complete |
+| TOKEN-03 | Phase 2 | Complete |
+| TOKEN-04 | Phase 2 | Complete |
 | TOKEN-05 | Phase 2 | Pending |
-| DI-01 | Phase 2 | Pending |
-| DI-02 | Phase 2 | Pending |
+| DI-01 | Phase 2 | Complete |
+| DI-02 | Phase 2 | Complete |
 | DI-03 | Phase 2 | Pending |
 | AUTH-01 | Phase 3 | Pending |
 | AUTH-02 | Phase 3 | Pending |

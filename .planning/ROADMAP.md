@@ -63,7 +63,7 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Core DI surface: McpAuthOptions, IMcpOAuth2Builder, AddMcpOAuth2() with JWT Bearer + MCP auth, unit tests
+- [x] 02-01-PLAN.md — Core DI surface: McpAuthOptions, IMcpOAuth2Builder, AddMcpOAuth2() with JWT Bearer + MCP auth, unit tests
 - [ ] 02-02-PLAN.md — MapMcpOAuth2Metadata(), DiceServer wiring, integration tests for PRM endpoint and JWKS cache
 
 ### Phase 3: Tool-Level Authorization and DCR Implementation
