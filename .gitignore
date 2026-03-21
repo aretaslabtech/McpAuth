@@ -27,3 +27,6 @@ Thumbs.db
 
 # dotnet tools
 .dotnet/
+
+# Keycloak deployment secrets
+deploy/keycloak/.env
