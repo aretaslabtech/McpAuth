@@ -1,0 +1,53 @@
+using System.Net;
+using System.Text.Json;
+using Microsoft.AspNetCore.Mvc.Testing;
+
+namespace McpAuth.Tests;
+
+[Trait("Category", "Phase2")]
+public class ProtectedResourceMetadataTests : IntegrationTestBase
+{
+    public ProtectedResourceMetadataTests(WebApplicationFactory<Program> factory)
+        : base(factory) { }
+
+    [Fact]
+    public async Task GetPrm_Returns200()
+    {
+        var response = await Client.GetAsync("/.well-known/oauth-protected-resource");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task GetPrm_ReturnsJson()
+    {
+        var response = await Client.GetAsync("/.well-known/oauth-protected-resource");
+
+        Assert.Equal("application/json", response.Content.Headers.ContentType?.MediaType);
+    }
+
+    [Fact]
+    public async Task GetPrm_ContainsAuthorizationServers()
+    {
+        var response = await Client.GetAsync("/.well-known/oauth-protected-resource");
+        var json = await response.Content.ReadAsStringAsync();
+        var doc = JsonDocument.Parse(json);
+
+        Assert.True(doc.RootElement.TryGetProperty("authorization_servers", out var servers));
+        Assert.Equal(JsonValueKind.Array, servers.ValueKind);
+
+        var serverUrls = servers.EnumerateArray().Select(s => s.GetString()).ToList();
+        Assert.Contains("http://localhost:8080/realms/test", serverUrls);
+    }
+
+    [Fact]
+    public async Task GetPrm_ContainsResource()
+    {
+        var response = await Client.GetAsync("/.well-known/oauth-protected-resource");
+        var json = await response.Content.ReadAsStringAsync();
+        var doc = JsonDocument.Parse(json);
+
+        Assert.True(doc.RootElement.TryGetProperty("resource", out var resource));
+        Assert.False(string.IsNullOrWhiteSpace(resource.GetString()));
+    }
+}
