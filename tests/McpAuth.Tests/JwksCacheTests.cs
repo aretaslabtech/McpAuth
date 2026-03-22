@@ -44,7 +44,7 @@ public class JwksCacheTests
         var optionsMonitor = provider.GetRequiredService<IOptionsMonitor<JwtBearerOptions>>();
         var jwtOptions = optionsMonitor.Get(JwtBearerDefaults.AuthenticationScheme);
 
-        // Default AutomaticRefreshInterval for JWT Bearer handler is 24 hours
-        Assert.Equal(TimeSpan.FromHours(24), jwtOptions.AutomaticRefreshInterval);
+        // Default AutomaticRefreshInterval for JWT Bearer handler is 12 hours
+        Assert.Equal(TimeSpan.FromHours(12), jwtOptions.AutomaticRefreshInterval);
     }
 }

@@ -22,9 +22,11 @@ public class MiddlewarePipelineTests : IntegrationTestBase
     [Fact]
     public async Task UnauthenticatedRequest_ToProtectedEndpoint_Returns401()
     {
-        // MCP endpoints are protected via RequireAuthorization() in DiceServer
-        // A request without a Bearer token should get 401 Unauthorized
-        var response = await Client.GetAsync("/mcp");
+        // MCP Streamable HTTP transport uses POST for JSON-RPC messages.
+        // MapMcp() without arguments maps to "/" (root path).
+        // A request without a Bearer token should get 401 Unauthorized.
+        var content = new StringContent("{}", System.Text.Encoding.UTF8, "application/json");
+        var response = await Client.PostAsync("/", content);
 
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }

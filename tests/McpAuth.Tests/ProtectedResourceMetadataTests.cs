@@ -37,7 +37,8 @@ public class ProtectedResourceMetadataTests : IntegrationTestBase
         Assert.Equal(JsonValueKind.Array, servers.ValueKind);
 
         var serverUrls = servers.EnumerateArray().Select(s => s.GetString()).ToList();
-        Assert.Contains("http://localhost:8080/realms/test", serverUrls);
+        // The default AuthServerUrl from DiceServer Program.cs
+        Assert.Contains("https://auth.aretaslab.tech/realms/mcp-dice", serverUrls);
     }
 
     [Fact]
