@@ -76,12 +76,13 @@ Plans:
   3. A tool method without `[McpAuthorize]` is accessible without any token (public by default)
   4. Inside a protected tool, code can inject `IMcpAuthContext` and read the caller's claims (subject, scopes, custom claims)
   5. If LogTo supports anonymous DCR: the library auto-registers the client on startup and persists the client_id for reuse. If not: documentation and alternative strategy are complete.
-**Plans**: 3 plans
+**Plans**: 4 plans
 
 Plans:
 - [x] 03-01-PLAN.md — McpAuthorize attribute, IMcpAuthContext, McpAuthContext, and McpAuthorizationFilter with unit tests
 - [x] 03-02-PLAN.md — DCR client, persistence, and hosted service for automatic client registration at startup
 - [x] 03-03-PLAN.md — Wire auth filter and DCR into AddMcpOAuth2, update DiceServer, integration tests, DCR fallback docs
+- [ ] 03-04-PLAN.md — Gap closure: fix IMcpAuthContext DI registration to bridge HttpContext.Items for claim hydration
 
 ### Phase 4: Demo Server and End-to-End Validation
 **Goal**: A working dice server demonstrates both public and protected tools, and the full OAuth2 flow works end-to-end from a real MCP client
@@ -107,5 +108,5 @@ Phases execute in numeric order: 1 -> 01.1 -> 2 -> 3 -> 4
 | 1. Foundation and DCR Spike | 0/2 | Planning complete | - |
 | 01.1. Keycloak + Cloudflare Tunnel | 2/2 | Complete    | 2026-03-21 |
 | 2. Discovery, Token Validation, and DI | 0/2 | Planning complete | - |
-| 3. Tool-Level Authorization and DCR Implementation | 0/3 | Planning complete | - |
+| 3. Tool-Level Authorization and DCR Implementation | 0/4 | Planning complete | - |
 | 4. Demo Server and End-to-End Validation | 0/TBD | Not started | - |
