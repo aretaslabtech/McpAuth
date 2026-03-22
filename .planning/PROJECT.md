@@ -13,12 +13,13 @@ Un desarrollador que crea un nuevo servidor MCP solo tiene que preocuparse por l
 ### Validated
 
 - [x] **Keycloak como authorization server** — corriendo en VPS productivo, accesible en `https://auth.aretaslab.tech` via Cloudflare Tunnel. Realm `mcp-dice` con DCR anónimo habilitado. *Validado en Phase 01.1*
+- [x] **Librería C# que abstrae el flujo OAuth2** — `AddMcpOAuth2()` + `MapMcpOAuth2Metadata()` encapsulan toda la complejidad. DI surface completa con un solo call. *Validado en Phase 02*
+- [x] **Validación JWT local contra Keycloak** — JWT Bearer nativo, `iss`/`aud`/`exp`/firma verificados, ClockSkew configurable (1 min default), caché JWKS reactivo. *Validado en Phase 02*
+- [x] **Endpoint `/.well-known/oauth-protected-resource`** — RFC 9728, devuelve JSON con `authorization_servers` apuntando a Keycloak. *Validado en Phase 02*
 
 ### Active
 
-- [ ] Librería C# que abstrae el flujo OAuth2 del estándar MCP
 - [ ] Soporte de registro dinámico de clientes (Dynamic Client Registration, RFC 7591)
-- [ ] Integración con LogTo como authorization server (instalado localmente)
 - [ ] Atributo/decorador para marcar tools como protegidas sin boilerplate
 - [ ] Tool pública: lanzar 1 dado de 6 caras
 - [ ] Tool protegida: lanzar XdY dados (X dados de Y caras, ej. 2d6)
@@ -50,8 +51,10 @@ Un desarrollador que crea un nuevo servidor MCP solo tiene que preocuparse por l
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
 | Keycloak como authorization server | LogTo no soporta DCR anónimo (RFC 7591). Keycloak sí, y tiene Admin API madura para sync con Stripe. | ✓ Phase 01.1 |
-| Librería separada del servidor demo | Permite reutilización en futuros MCPs | — Pending |
+| Librería separada del servidor demo | Permite reutilización en futuros MCPs | ✓ Phase 02 |
 | Demo con tools de dados | Caso simple que aísla la complejidad de auth | — Pending |
+| JWT Bearer local (no token introspection) | Más rápido, sin credenciales de servidor, idiomático en .NET | ✓ Phase 02 |
+| `AddMcpOAuth2()` devuelve `IMcpOAuth2Builder` | Surface fluent para extensiones futuras (Phase 3: DCR, autorización por tool) | ✓ Phase 02 |
 
 ## Evolution
 
@@ -64,4 +67,4 @@ Este documento evoluciona en cada transición de fase.
 4. ¿Decisiones que registrar? → Agregar a Key Decisions
 
 ---
-*Last updated: 2026-03-21 after Phase 01.1 — Keycloak + Cloudflare Tunnel live*
+*Last updated: 2026-03-22 after Phase 02 — DI surface, JWT validation, and PRM endpoint complete*
