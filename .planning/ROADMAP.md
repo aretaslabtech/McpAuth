@@ -85,18 +85,19 @@ Plans:
 - [x] 03-04-PLAN.md — Gap closure: fix IMcpAuthContext DI registration to bridge HttpContext.Items for claim hydration
 
 ### Phase 4: Demo Server and End-to-End Validation
-**Goal**: A working dice server demonstrates both public and protected tools, and the full OAuth2 flow works end-to-end from a real MCP client
+**Goal**: A working dice server demonstrates both public and protected tools, and the full OAuth2 flow works end-to-end with Keycloak
 **Depends on**: Phase 3
 **Requirements**: DEMO-01, DEMO-02, DEMO-03, DEMO-04, DEMO-05
 **Success Criteria** (what must be TRUE):
   1. The `roll_d6` tool returns a random result (1-6) when called without any authentication
-  2. The `roll_xdy` tool accepts parameters x (number of dice) and y (faces per die), returns individual results and a sum, and requires a valid Bearer token
+  2. The `roll_xdy` tool accepts parameters x (number of dice) and y (faces per die), returns individual results and a sum, and requires a valid Bearer token with `dice:roll` scope
   3. The demo server starts and accepts connections from any MCP-compatible client
-  4. The complete flow works: a client obtains a token from LogTo, calls `roll_xdy` with the Bearer token, and receives dice results
-**Plans**: TBD
+  4. The complete flow works: a client obtains a token from Keycloak, calls `roll_xdy` with the Bearer token, and receives dice results
+**Plans**: 2 plans
 
 Plans:
-- [ ] 04-01: TBD
+- [ ] 04-01-PLAN.md — Create DiceTools with roll_d6 (public) and roll_xdy (protected), wire into Program.cs, unit and integration tests
+- [ ] 04-02-PLAN.md — Keycloak dice:roll scope setup, E2E validation scripts, human verification of full OAuth2 flow
 
 ## Progress
 
@@ -109,4 +110,4 @@ Phases execute in numeric order: 1 -> 01.1 -> 2 -> 3 -> 4
 | 01.1. Keycloak + Cloudflare Tunnel | 2/2 | Complete    | 2026-03-21 |
 | 2. Discovery, Token Validation, and DI | 0/2 | Planning complete | - |
 | 3. Tool-Level Authorization and DCR Implementation | 0/4 | Planning complete | - |
-| 4. Demo Server and End-to-End Validation | 0/TBD | Not started | - |
+| 4. Demo Server and End-to-End Validation | 0/2 | Planning complete | - |
