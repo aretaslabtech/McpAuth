@@ -37,9 +37,9 @@
 ### Dynamic Client Registration (DCR)
 
 - [ ] **DCR-01**: Se realiza un spike inicial para verificar si LogTo soporta DCR anónimo (RFC 7591) antes de implementar el flujo completo
-- [ ] **DCR-02**: Si LogTo soporta DCR anónimo: la librería registra automáticamente el cliente MCP al arrancar
-- [ ] **DCR-03**: El client_id registrado se persiste (archivo local o config) para no re-registrar en cada arranque
-- [ ] **DCR-04**: Si LogTo no soporta DCR anónimo: se documenta la estrategia alternativa (Management API o registro manual)
+- [x] **DCR-02**: Si LogTo soporta DCR anónimo: la librería registra automáticamente el cliente MCP al arrancar
+- [x] **DCR-03**: El client_id registrado se persiste (archivo local o config) para no re-registrar en cada arranque
+- [x] **DCR-04**: Si LogTo no soporta DCR anónimo: se documenta la estrategia alternativa (Management API o registro manual)
 
 ### DI y Configuración
 
@@ -107,9 +107,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AUTH-04 | Phase 3 | Pending |
 | AUTH-05 | Phase 3 | Pending |
 | AUTH-06 | Phase 3 | Pending |
-| DCR-02 | Phase 3 | Pending |
-| DCR-03 | Phase 3 | Pending |
-| DCR-04 | Phase 3 | Pending |
+| DCR-02 | Phase 3 | Complete |
+| DCR-03 | Phase 3 | Complete |
+| DCR-04 | Phase 3 | Complete |
 | DEMO-01 | Phase 4 | Pending |
 | DEMO-02 | Phase 4 | Pending |
 | DEMO-03 | Phase 4 | Pending |

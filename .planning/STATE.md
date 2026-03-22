@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 02-02-PLAN.md
-last_updated: "2026-03-22T07:01:35.115Z"
+stopped_at: Completed 03-02-PLAN.md
+last_updated: "2026-03-22T07:50:38.537Z"
 progress:
   total_phases: 5
   completed_phases: 3
-  total_plans: 6
-  completed_plans: 6
+  total_plans: 9
+  completed_plans: 7
 ---
 
 # Project State
@@ -19,12 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-20)
 
 **Core value:** Un desarrollador que crea un nuevo servidor MCP solo tiene que preocuparse por la logica de sus tools -- la autenticacion OAuth2 completa ya esta resuelta en la libreria.
-**Current focus:** Phase 02 — discovery-token-validation-di
+**Current focus:** Phase 03 — tool-level-authorization-and-dcr
 
 ## Current Position
 
-Phase: 3
-Plan: Not started
+Phase: 03 (tool-level-authorization-and-dcr) — EXECUTING
+Plan: 2 of 3
 
 ## Performance Metrics
 
@@ -51,6 +51,7 @@ Plan: Not started
 | Phase 01.1 P02 | 1min | 2 tasks | 0 files |
 | Phase 02 P01 | 6min | 2 tasks | 8 files |
 | Phase 02 P02 | 4min | 2 tasks | 7 files |
+| Phase 03 P02 | 4min | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -70,6 +71,9 @@ Recent decisions affecting current work:
 - [Phase 02]: Test project uses Microsoft.NET.Sdk.Web to access ASP.NET Core shared framework types
 - [Phase 02]: JwtBearer NuGet package required explicitly (not included in FrameworkReference Microsoft.AspNetCore.App)
 - [Phase 02]: MapMcp() without arguments maps to root path (/), not /mcp
+- [Phase 03]: InternalsVisibleTo for McpAuth.Tests to access internal DCR types
+- [Phase 03]: IHostedService (not BackgroundService) for DCR -- StartAsync completes before Kestrel
+- [Phase 03]: OIDC discovery resolves registration_endpoint dynamically, never hardcoded
 
 ### Roadmap Evolution
 
@@ -92,6 +96,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-22T06:57:19.612Z
-Stopped at: Completed 02-02-PLAN.md
+Last session: 2026-03-22T07:50:38.531Z
+Stopped at: Completed 03-02-PLAN.md
 Resume file: None
