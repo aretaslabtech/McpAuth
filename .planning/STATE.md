@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 02-01-PLAN.md
-last_updated: "2026-03-21T20:39:10.803Z"
+stopped_at: Completed 02-02-PLAN.md
+last_updated: "2026-03-22T06:57:19.616Z"
 progress:
   total_phases: 5
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 6
-  completed_plans: 5
+  completed_plans: 6
 ---
 
 # Project State
@@ -50,6 +50,7 @@ Plan: 2 of 2
 | Phase 01.1 P01 | 2min | 2 tasks | 4 files |
 | Phase 01.1 P02 | 1min | 2 tasks | 0 files |
 | Phase 02 P01 | 6min | 2 tasks | 8 files |
+| Phase 02 P02 | 4min | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -68,6 +69,7 @@ Recent decisions affecting current work:
 - [Phase 02]: ProtectedResourceMetadata uses string properties (not Uri) matching MCP SDK 1.1.0 types
 - [Phase 02]: Test project uses Microsoft.NET.Sdk.Web to access ASP.NET Core shared framework types
 - [Phase 02]: JwtBearer NuGet package required explicitly (not included in FrameworkReference Microsoft.AspNetCore.App)
+- [Phase 02]: MapMcp() without arguments maps to root path (/), not /mcp
 
 ### Roadmap Evolution
 
@@ -90,6 +92,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-21T20:39:10.799Z
-Stopped at: Completed 02-01-PLAN.md
+Last session: 2026-03-22T06:57:19.612Z
+Stopped at: Completed 02-02-PLAN.md
 Resume file: None

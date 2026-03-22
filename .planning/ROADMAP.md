@@ -64,7 +64,7 @@ Plans:
 
 Plans:
 - [x] 02-01-PLAN.md — Core DI surface: McpAuthOptions, IMcpOAuth2Builder, AddMcpOAuth2() with JWT Bearer + MCP auth, unit tests
-- [ ] 02-02-PLAN.md — MapMcpOAuth2Metadata(), DiceServer wiring, integration tests for PRM endpoint and JWKS cache
+- [x] 02-02-PLAN.md — MapMcpOAuth2Metadata(), DiceServer wiring, integration tests for PRM endpoint and JWKS cache
 
 ### Phase 3: Tool-Level Authorization and DCR Implementation
 **Goal**: Individual MCP tools can be marked as protected with an attribute, and the library enforces token and scope requirements at tool dispatch time, plus DCR is implemented (or documented as manual) based on the Phase 1 spike

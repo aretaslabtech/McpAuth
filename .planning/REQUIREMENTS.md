@@ -13,8 +13,8 @@
 
 ### Discovery y Metadata
 
-- [ ] **DISC-01**: La librería expone automáticamente el endpoint `/.well-known/oauth-protected-resource` (RFC 9728) cuando se llama `MapMcpOAuth2Metadata()`
-- [ ] **DISC-02**: El endpoint PRM incluye el `authorization_server` apuntando a LogTo
+- [x] **DISC-01**: La librería expone automáticamente el endpoint `/.well-known/oauth-protected-resource` (RFC 9728) cuando se llama `MapMcpOAuth2Metadata()`
+- [x] **DISC-02**: El endpoint PRM incluye el `authorization_server` apuntando a LogTo
 - [x] **DISC-03**: La librería descubre automáticamente los metadatos del Authorization Server (RFC 8414) desde la URL de LogTo configurada
 
 ### Validación de Tokens
@@ -23,7 +23,7 @@
 - [x] **TOKEN-02**: La validación verifica `iss` (issuer), `aud` (audience), `exp` (expiración) y firma criptográfica
 - [x] **TOKEN-03**: La validación de `aud` es obligatoria y explícita (no usa el default inseguro de Microsoft.IdentityModel)
 - [x] **TOKEN-04**: El ClockSkew se configura explícitamente (no usar el default de 5 minutos)
-- [ ] **TOKEN-05**: Las claves JWKS se cachean y se rotan automáticamente cuando cambian
+- [x] **TOKEN-05**: Las claves JWKS se cachean y se rotan automáticamente cuando cambian
 
 ### Autorización por Tool
 
@@ -45,7 +45,7 @@
 
 - [x] **DI-01**: La librería se configura con una sola llamada `AddMcpOAuth2(options => ...)` en el `Program.cs`
 - [x] **DI-02**: La configuración mínima requerida es solo la URL del Authorization Server (LogTo)
-- [ ] **DI-03**: La librería provee la llamada `MapMcpOAuth2Metadata()` para registrar los endpoints de discovery
+- [x] **DI-03**: La librería provee la llamada `MapMcpOAuth2Metadata()` para registrar los endpoints de discovery
 
 ### Demo Server (Dados)
 
@@ -90,17 +90,17 @@ Which phases cover which requirements. Updated during roadmap creation.
 | INFRA-02 | Phase 1 | Complete |
 | INFRA-03 | Phase 1 | Complete |
 | DCR-01 | Phase 1 | Pending |
-| DISC-01 | Phase 2 | Pending |
-| DISC-02 | Phase 2 | Pending |
+| DISC-01 | Phase 2 | Complete |
+| DISC-02 | Phase 2 | Complete |
 | DISC-03 | Phase 2 | Complete |
 | TOKEN-01 | Phase 2 | Complete |
 | TOKEN-02 | Phase 2 | Complete |
 | TOKEN-03 | Phase 2 | Complete |
 | TOKEN-04 | Phase 2 | Complete |
-| TOKEN-05 | Phase 2 | Pending |
+| TOKEN-05 | Phase 2 | Complete |
 | DI-01 | Phase 2 | Complete |
 | DI-02 | Phase 2 | Complete |
-| DI-03 | Phase 2 | Pending |
+| DI-03 | Phase 2 | Complete |
 | AUTH-01 | Phase 3 | Pending |
 | AUTH-02 | Phase 3 | Pending |
 | AUTH-03 | Phase 3 | Pending |
