@@ -240,4 +240,48 @@ public class DiRegistrationTests
         Assert.Equal("user-42", resolved.Subject);
         Assert.Equal("test@example.com", resolved.Email);
     }
+
+    [Fact]
+    [Trait("Category", "Phase3")]
+    public void AddMcpOAuth2_RegistersIHttpContextAccessor()
+    {
+        var services = new ServiceCollection();
+        services.AddMcpOAuth2(options =>
+        {
+            options.AuthServerUrl = "http://localhost:8080/realms/master";
+            options.Audience = "test-client";
+        });
+
+        var descriptor = services.FirstOrDefault(s =>
+            s.ServiceType == typeof(IHttpContextAccessor));
+        Assert.NotNull(descriptor);
+    }
+
+    [Fact]
+    [Trait("Category", "Phase3")]
+    public void AddMcpOAuth2_IMcpAuthContext_FallsBackToUnauthenticatedWhenNoItems()
+    {
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddMcpOAuth2(options =>
+        {
+            options.AuthServerUrl = "http://localhost:8080/realms/master";
+            options.Audience = "test-client";
+        });
+
+        var provider = services.BuildServiceProvider();
+
+        // HttpContext exists but no McpAuthContext in Items
+        var httpContext = new DefaultHttpContext { RequestServices = provider };
+        var accessor = provider.GetRequiredService<IHttpContextAccessor>();
+        ((HttpContextAccessor)accessor).HttpContext = httpContext;
+
+        using var scope = provider.CreateScope();
+        var scopedAccessor = scope.ServiceProvider.GetRequiredService<IHttpContextAccessor>();
+        ((HttpContextAccessor)scopedAccessor).HttpContext = httpContext;
+
+        var resolved = scope.ServiceProvider.GetRequiredService<IMcpAuthContext>();
+        Assert.False(resolved.IsAuthenticated);
+        Assert.Null(resolved.Subject);
+    }
 }
