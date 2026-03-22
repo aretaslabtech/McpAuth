@@ -79,9 +79,9 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — McpAuthorize attribute, IMcpAuthContext, McpAuthContext, and McpAuthorizationFilter with unit tests
+- [x] 03-01-PLAN.md — McpAuthorize attribute, IMcpAuthContext, McpAuthContext, and McpAuthorizationFilter with unit tests
 - [x] 03-02-PLAN.md — DCR client, persistence, and hosted service for automatic client registration at startup
-- [ ] 03-03-PLAN.md — Wire auth filter and DCR into AddMcpOAuth2, update DiceServer, integration tests, DCR fallback docs
+- [x] 03-03-PLAN.md — Wire auth filter and DCR into AddMcpOAuth2, update DiceServer, integration tests, DCR fallback docs
 
 ### Phase 4: Demo Server and End-to-End Validation
 **Goal**: A working dice server demonstrates both public and protected tools, and the full OAuth2 flow works end-to-end from a real MCP client

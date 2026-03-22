@@ -27,12 +27,12 @@
 
 ### Autorización por Tool
 
-- [ ] **AUTH-01**: La librería provee el atributo `[McpAuthorize]` para marcar tools individuales como protegidas
-- [ ] **AUTH-02**: El atributo `[McpAuthorize]` acepta un parámetro `Scope` para requerir scopes específicos
-- [ ] **AUTH-03**: Un servidor MCP puede tener tools públicas y protegidas simultáneamente en el mismo servidor
-- [ ] **AUTH-04**: Una tool sin `[McpAuthorize]` es pública (accesible sin token)
-- [ ] **AUTH-05**: Cuando una tool protegida es invocada sin token válido, devuelve error estándar MCP con código 401
-- [ ] **AUTH-06**: La librería expone `IMcpAuthContext` para que el código de la tool acceda a los claims del token (usuario, scopes)
+- [x] **AUTH-01**: La librería provee el atributo `[McpAuthorize]` para marcar tools individuales como protegidas
+- [x] **AUTH-02**: El atributo `[McpAuthorize]` acepta un parámetro `Scope` para requerir scopes específicos
+- [x] **AUTH-03**: Un servidor MCP puede tener tools públicas y protegidas simultáneamente en el mismo servidor
+- [x] **AUTH-04**: Una tool sin `[McpAuthorize]` es pública (accesible sin token)
+- [x] **AUTH-05**: Cuando una tool protegida es invocada sin token válido, devuelve error estándar MCP con código 401
+- [x] **AUTH-06**: La librería expone `IMcpAuthContext` para que el código de la tool acceda a los claims del token (usuario, scopes)
 
 ### Dynamic Client Registration (DCR)
 
@@ -101,12 +101,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DI-01 | Phase 2 | Complete |
 | DI-02 | Phase 2 | Complete |
 | DI-03 | Phase 2 | Complete |
-| AUTH-01 | Phase 3 | Pending |
-| AUTH-02 | Phase 3 | Pending |
-| AUTH-03 | Phase 3 | Pending |
-| AUTH-04 | Phase 3 | Pending |
-| AUTH-05 | Phase 3 | Pending |
-| AUTH-06 | Phase 3 | Pending |
+| AUTH-01 | Phase 3 | Complete |
+| AUTH-02 | Phase 3 | Complete |
+| AUTH-03 | Phase 3 | Complete |
+| AUTH-04 | Phase 3 | Complete |
+| AUTH-05 | Phase 3 | Complete |
+| AUTH-06 | Phase 3 | Complete |
 | DCR-02 | Phase 3 | Complete |
 | DCR-03 | Phase 3 | Complete |
 | DCR-04 | Phase 3 | Complete |
