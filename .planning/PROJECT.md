@@ -16,14 +16,14 @@ Un desarrollador que crea un nuevo servidor MCP solo tiene que preocuparse por l
 - [x] **Librería C# que abstrae el flujo OAuth2** — `AddMcpOAuth2()` + `MapMcpOAuth2Metadata()` encapsulan toda la complejidad. DI surface completa con un solo call. *Validado en Phase 02*
 - [x] **Validación JWT local contra Keycloak** — JWT Bearer nativo, `iss`/`aud`/`exp`/firma verificados, ClockSkew configurable (1 min default), caché JWKS reactivo. *Validado en Phase 02*
 - [x] **Endpoint `/.well-known/oauth-protected-resource`** — RFC 9728, devuelve JSON con `authorization_servers` apuntando a Keycloak. *Validado en Phase 02*
+- [x] **Registro dinámico de clientes (DCR, RFC 7591)** — `DcrHostedService` ejecuta al startup, persiste `client_id` en JSON local, reutiliza si ya existe. *Validado en Phase 03*
+- [x] **Atributo `[McpAuthorize]` con scope checking** — `McpAuthorizationFilter` implementado como `ICallToolFilter`, autoriza por tool de forma independiente. *Validado en Phase 03*
+- [x] **IMcpAuthContext DI bridge** — `IMcpAuthContext` scoped resuelve el contexto per-request desde `HttpContext.Items["McpAuthContext"]` set por el filtro. *Validado en Phase 03*
+- [x] **Tools pública y protegida coexisten** — 1d6 pública, XdY con `[McpAuthorize]`, sin `RequireAuthorization` global. *Validado en Phase 03*
 
 ### Active
 
-- [ ] Soporte de registro dinámico de clientes (Dynamic Client Registration, RFC 7591)
-- [ ] Atributo/decorador para marcar tools como protegidas sin boilerplate
-- [ ] Tool pública: lanzar 1 dado de 6 caras
-- [ ] Tool protegida: lanzar XdY dados (X dados de Y caras, ej. 2d6)
-- [ ] El servidor MCP de dados sirve como proyecto de demo funcional
+- [ ] El servidor MCP de dados sirve como proyecto de demo funcional end-to-end con Keycloak real
 - [ ] Compatible con cualquier cliente MCP que siga el estándar
 
 ### Out of Scope
@@ -52,7 +52,7 @@ Un desarrollador que crea un nuevo servidor MCP solo tiene que preocuparse por l
 |----------|-----------|---------|
 | Keycloak como authorization server | LogTo no soporta DCR anónimo (RFC 7591). Keycloak sí, y tiene Admin API madura para sync con Stripe. | ✓ Phase 01.1 |
 | Librería separada del servidor demo | Permite reutilización en futuros MCPs | ✓ Phase 02 |
-| Demo con tools de dados | Caso simple que aísla la complejidad de auth | — Pending |
+| Demo con tools de dados | Caso simple que aísla la complejidad de auth | ◆ Phase 04 |
 | JWT Bearer local (no token introspection) | Más rápido, sin credenciales de servidor, idiomático en .NET | ✓ Phase 02 |
 | `AddMcpOAuth2()` devuelve `IMcpOAuth2Builder` | Surface fluent para extensiones futuras (Phase 3: DCR, autorización por tool) | ✓ Phase 02 |
 
@@ -67,4 +67,4 @@ Este documento evoluciona en cada transición de fase.
 4. ¿Decisiones que registrar? → Agregar a Key Decisions
 
 ---
-*Last updated: 2026-03-22 after Phase 02 — DI surface, JWT validation, and PRM endpoint complete*
+*Last updated: 2026-03-22 after Phase 03 — per-tool authorization ([McpAuthorize]), DCR startup registration, and IMcpAuthContext DI bridge complete. 72/72 tests passing.*
