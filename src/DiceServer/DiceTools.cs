@@ -4,7 +4,7 @@ using McpAuth.Authorization;
 using ModelContextProtocol.Server;
 
 [McpServerToolType]
-public static class DiceTools
+public sealed class DiceTools
 {
     [McpServerTool, Description("Roll a single six-sided die. Returns a number 1-6. No authentication required.")]
     public static int RollD6()

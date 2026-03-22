@@ -11,10 +11,12 @@ builder.Services.AddMcpOAuth2(options =>
         ?? "dice-server";
     options.ServerUrl = builder.Configuration.GetValue<string>("McpAuth:ServerUrl")
         ?? "http://localhost:3000";
+    options.ScopesSupported = ["dice:roll"];
 });
 
 builder.Services.AddMcpServer()
     .WithHttpTransport()
+    .WithTools<DiceTools>()
     .AddAuthorizationFilters()
     .WithRequestFilters(filters =>
     {
