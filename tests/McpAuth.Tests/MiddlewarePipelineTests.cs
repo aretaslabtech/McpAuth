@@ -20,14 +20,16 @@ public class MiddlewarePipelineTests : IntegrationTestBase
     }
 
     [Fact]
-    public async Task UnauthenticatedRequest_ToProtectedEndpoint_Returns401()
+    public async Task UnauthenticatedRequest_ToMcpEndpoint_IsNotRejectedAtHttpLevel()
     {
-        // MCP Streamable HTTP transport uses POST for JSON-RPC messages.
-        // MapMcp() without arguments maps to "/" (root path).
-        // A request without a Bearer token should get 401 Unauthorized.
-        var content = new StringContent("{}", System.Text.Encoding.UTF8, "application/json");
+        // After Phase 3: MapMcp() no longer has .RequireAuthorization().
+        // Authorization is per-tool via McpAuthorizationFilter.
+        // Unauthenticated requests reach the MCP handler (not HTTP 401).
+        var content = new StringContent(
+            """{"jsonrpc":"2.0","method":"tools/list","id":1}""",
+            System.Text.Encoding.UTF8, "application/json");
         var response = await Client.PostAsync("/", content);
 
-        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        Assert.NotEqual(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 }

@@ -1,4 +1,6 @@
 #if NET9_0_OR_GREATER
+using McpAuth.Authorization;
+using McpAuth.Dcr;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,11 +16,11 @@ namespace McpAuth.DependencyInjection;
 public static class McpOAuth2ServiceCollectionExtensions
 {
     /// <summary>
-    /// Registers JWT Bearer authentication, MCP challenge scheme, and authorization services
-    /// for an MCP server in a single DI call.
+    /// Registers JWT Bearer authentication, MCP challenge scheme, authorization services,
+    /// per-tool authorization filter, and optionally DCR services for an MCP server.
     /// </summary>
     /// <param name="services">The service collection.</param>
-    /// <param name="configureOptions">Action to configure McpAuthOptions (AuthServerUrl and Audience are required).</param>
+    /// <param name="configureOptions">Action to configure McpAuthOptions (AuthServerUrl is required; Audience is optional -- when null, DCR fills it at startup).</param>
     /// <returns>An IMcpOAuth2Builder for fluent extension chaining.</returns>
     public static IMcpOAuth2Builder AddMcpOAuth2(
         this IServiceCollection services,
@@ -27,6 +29,21 @@ public static class McpOAuth2ServiceCollectionExtensions
         var options = new McpAuthOptions();
         configureOptions(options);
         options.Validate();
+
+        // Register options as singleton so DcrHostedService can mutate Audience at startup
+        services.AddSingleton(options);
+
+        // Register IMcpAuthContext as scoped -- the filter hydrates it per-request via context.Items
+        services.AddScoped<IMcpAuthContext>(sp => new McpAuthContext(null));
+
+        // Register DCR services conditionally (only when Audience is not configured)
+        if (string.IsNullOrWhiteSpace(options.Audience))
+        {
+            services.AddSingleton<DcrPersistence>(sp =>
+                new DcrPersistence(AppContext.BaseDirectory));
+            services.AddHttpClient<DcrClient>();
+            services.AddHostedService<DcrHostedService>();
+        }
 
         services.AddAuthentication(authOptions =>
         {
@@ -42,12 +59,18 @@ public static class McpOAuth2ServiceCollectionExtensions
                 ValidateIssuer = true,
                 ValidIssuer = options.AuthServerUrl,
                 ValidateAudience = true,
-                ValidAudience = options.Audience,
                 ValidateLifetime = true,
                 ValidateIssuerSigningKey = true,
                 ClockSkew = options.ClockSkew,
                 AudienceValidator = (audiences, securityToken, parameters) =>
                 {
+                    // Read Audience from the singleton options (may be set by DCR after startup)
+                    var audience = options.Audience;
+
+                    // DCR hasn't completed yet -- reject all tokens
+                    if (string.IsNullOrWhiteSpace(audience))
+                        return false;
+
                     // D-09: Reject tokens without aud claim entirely
                     if (audiences == null || !audiences.Any())
                         return false;
@@ -55,7 +78,7 @@ public static class McpOAuth2ServiceCollectionExtensions
                     return audiences.Any(a =>
                         string.Equals(
                             a.TrimEnd('/'),
-                            options.Audience.TrimEnd('/'),
+                            audience.TrimEnd('/'),
                             StringComparison.OrdinalIgnoreCase));
                 }
             };

@@ -1,3 +1,4 @@
+using McpAuth.Authorization;
 using McpAuth.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,12 +14,17 @@ builder.Services.AddMcpOAuth2(options =>
 });
 
 builder.Services.AddMcpServer()
-    .WithHttpTransport();
+    .WithHttpTransport()
+    .AddAuthorizationFilters()
+    .WithRequestFilters(filters =>
+    {
+        filters.AddCallToolFilter(McpAuthorizationFilter.Create());
+    });
 
 var app = builder.Build();
 
 app.MapMcpOAuth2Metadata();
-app.MapMcp().RequireAuthorization();
+app.MapMcp();
 
 app.Run("http://localhost:3000");
 

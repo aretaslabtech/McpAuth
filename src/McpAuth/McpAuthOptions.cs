@@ -3,7 +3,7 @@ namespace McpAuth;
 
 /// <summary>
 /// Configuration options for MCP OAuth2 authentication.
-/// Only AuthServerUrl and Audience are required; all other properties have defaults.
+/// AuthServerUrl is required. Audience is optional -- when null, DCR will obtain it automatically at startup.
 /// </summary>
 public class McpAuthOptions
 {
@@ -15,9 +15,10 @@ public class McpAuthOptions
 
     /// <summary>
     /// Expected audience claim in JWT tokens. Typically the client_id from DCR.
-    /// Tokens without this audience are rejected.
+    /// When null, DCR will register a client at startup and set this automatically.
+    /// Tokens without this audience are rejected once set.
     /// </summary>
-    public string Audience { get; set; } = null!;
+    public string? Audience { get; set; }
 
     /// <summary>
     /// URL of this MCP server. Used in Protected Resource Metadata.
@@ -50,15 +51,25 @@ public class McpAuthOptions
     public bool RequireHttpsMetadata { get; set; } = false;
 
     /// <summary>
-    /// Validates that required options are configured.
-    /// Throws InvalidOperationException if AuthServerUrl or Audience is null/empty/whitespace.
+    /// Validates that required options are configured at DI registration time.
+    /// Throws InvalidOperationException if AuthServerUrl is null/empty/whitespace.
+    /// Audience is optional at registration time (DCR fills it at startup).
     /// </summary>
     public void Validate()
     {
         if (string.IsNullOrWhiteSpace(AuthServerUrl))
             throw new InvalidOperationException("McpAuthOptions.AuthServerUrl is required.");
+    }
+
+    /// <summary>
+    /// Validates that all options required for token validation are set.
+    /// Called by DcrHostedService after setting Audience from DCR.
+    /// </summary>
+    internal void ValidateForTokenValidation()
+    {
+        Validate();
         if (string.IsNullOrWhiteSpace(Audience))
-            throw new InvalidOperationException("McpAuthOptions.Audience is required.");
+            throw new InvalidOperationException("McpAuthOptions.Audience is required for token validation. DCR may have failed to set it.");
     }
 }
 #endif
