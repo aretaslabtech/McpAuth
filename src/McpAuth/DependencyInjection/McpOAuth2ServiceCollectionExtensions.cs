@@ -3,6 +3,7 @@ using McpAuth.Authorization;
 using McpAuth.Dcr;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
@@ -33,8 +34,16 @@ public static class McpOAuth2ServiceCollectionExtensions
         // Register options as singleton so DcrHostedService can mutate Audience at startup
         services.AddSingleton(options);
 
-        // Register IMcpAuthContext as scoped -- the filter hydrates it per-request via context.Items
-        services.AddScoped<IMcpAuthContext>(sp => new McpAuthContext(null));
+        // Register IHttpContextAccessor so the scoped factory can access HttpContext
+        services.AddHttpContextAccessor();
+
+        // Register IMcpAuthContext as scoped -- reads per-request context set by McpAuthorizationFilter via HttpContext.Items
+        services.AddScoped<IMcpAuthContext>(sp =>
+        {
+            var accessor = sp.GetRequiredService<IHttpContextAccessor>();
+            return accessor.HttpContext?.Items["McpAuthContext"] as IMcpAuthContext
+                ?? new McpAuthContext(null);
+        });
 
         // Register DCR services conditionally (only when Audience is not configured)
         if (string.IsNullOrWhiteSpace(options.Audience))

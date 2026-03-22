@@ -3,8 +3,10 @@ using McpAuth.Authorization;
 using McpAuth.Dcr;
 using McpAuth.DependencyInjection;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using System.Security.Claims;
 
 namespace McpAuth.Tests;
 
@@ -201,5 +203,41 @@ public class DiRegistrationTests
         var descriptor = services.FirstOrDefault(s =>
             s.ServiceType == typeof(DcrClient));
         Assert.NotNull(descriptor);
+    }
+
+    [Fact]
+    [Trait("Category", "Phase3")]
+    public void AddMcpOAuth2_IMcpAuthContext_ReadsHydratedClaimsFromHttpContextItems()
+    {
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddMcpOAuth2(options =>
+        {
+            options.AuthServerUrl = "http://localhost:8080/realms/master";
+            options.Audience = "test-client";
+        });
+
+        var provider = services.BuildServiceProvider();
+
+        // Simulate what McpAuthorizationFilter does: store McpAuthContext in HttpContext.Items
+        var httpContext = new DefaultHttpContext { RequestServices = provider };
+        var claims = new[] { new Claim("sub", "user-42"), new Claim("email", "test@example.com") };
+        var principal = new ClaimsPrincipal(new ClaimsIdentity(claims, "Bearer"));
+        var authContext = new McpAuthContext(principal);
+        httpContext.Items["McpAuthContext"] = authContext;
+
+        // Set up IHttpContextAccessor to return our httpContext
+        var accessor = provider.GetRequiredService<IHttpContextAccessor>();
+        ((HttpContextAccessor)accessor).HttpContext = httpContext;
+
+        // Resolve IMcpAuthContext from a scope -- it should read from Items
+        using var scope = provider.CreateScope();
+        var scopedAccessor = scope.ServiceProvider.GetRequiredService<IHttpContextAccessor>();
+        ((HttpContextAccessor)scopedAccessor).HttpContext = httpContext;
+
+        var resolved = scope.ServiceProvider.GetRequiredService<IMcpAuthContext>();
+        Assert.True(resolved.IsAuthenticated);
+        Assert.Equal("user-42", resolved.Subject);
+        Assert.Equal("test@example.com", resolved.Email);
     }
 }
