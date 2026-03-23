@@ -23,7 +23,7 @@ Un desarrollador que crea un nuevo servidor MCP solo tiene que preocuparse por l
 
 ### Active
 
-- [ ] El servidor MCP de dados sirve como proyecto de demo funcional end-to-end con Keycloak real
+- [x] **El servidor MCP de dados sirve como proyecto de demo funcional end-to-end con Keycloak real** — DiceServer validado E2E: DCR → token con `dice:roll` scope + `aud=dice-server` → `roll_d6` público → `roll_xd_y` protegido. 5/5 checks pasan contra `auth.aretaslab.tech`. *Validado en Phase 04*
 - [ ] Compatible con cualquier cliente MCP que siga el estándar
 
 ### Out of Scope
