@@ -8,6 +8,27 @@
     <RootNamespace>McpAuth</RootNamespace>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <!-- Package identity (D-01, D-02, D-03) -->
+    <PackageId>Aretaslab.McpAuth</PackageId>
+    <Version>1.1.0</Version>
+    <Description>Reusable OAuth2 authentication library for ASP.NET Core MCP servers with Keycloak and DCR support</Description>
+    <Authors>Aretaslab</Authors>
+    <PackageTags>mcp;oauth2;keycloak;dcr;aspnetcore;authentication</PackageTags>
+
+    <!-- URLs (D-04) -->
+    <RepositoryUrl>https://github.com/aretaslab/McpAuth</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/aretaslab/McpAuth</PackageProjectUrl>
+    <RepositoryType>git</RepositoryType>
+
+    <!-- License (D-06) -->
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+
+    <!-- XML docs generation and enforcement (D-07, D-08, D-09) -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <WarningsAsErrors>CS1591</WarningsAsErrors>
+  </PropertyGroup>
+
   <ItemGroup>
     <InternalsVisibleTo Include="McpAuth.Tests" />
   </ItemGroup>
