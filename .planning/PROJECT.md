@@ -21,6 +21,8 @@ Un desarrollador que crea un nuevo servidor MCP solo tiene que preocuparse por l
 - ✓ **`IMcpAuthContext` DI bridge** — Scoped factory resuelve el contexto per-request desde `HttpContext.Items["McpAuthContext"]` set por el filtro. — v1.0
 - ✓ **Tools pública y protegida coexisten** — `roll_d6` pública, `roll_xdy` con `[McpAuthorize(Scope = "dice:roll")]`, sin `RequireAuthorization` global. — v1.0
 - ✓ **Demo server funcional end-to-end** — DiceServer validado E2E: DCR → token con `dice:roll` scope + `aud=dice-server` → tool pública → tool protegida. 5/5 checks pasan contra `auth.aretaslab.tech`. — v1.0
+- ✓ **XML doc comments en toda la API pública de McpAuth** — `DcrResponse` documentado, `WarningsAsErrors=CS1591` garantiza cobertura completa. — v1.1 (Phase 05)
+- ✓ **NuGet package buildeable con metadata correcto** — `Aretaslab.McpAuth` v1.1.0 con PackageId, licencia MIT, URLs de repo, y `McpAuth.xml` incluido en el `.nupkg`. — v1.1 (Phase 05)
 
 ## Current Milestone: v1.1 Developer Experience
 
@@ -36,7 +38,6 @@ Un desarrollador que crea un nuevo servidor MCP solo tiene que preocuparse por l
 ### Active
 
 - [ ] Publicar McpAuth como NuGet package en GitHub Packages
-- [ ] XML doc comments en toda la API pública de McpAuth
 - [ ] README quickstart para nuevos desarrolladores
 - [ ] Scripts Keycloak para crear realm con DCR anónimo habilitado
 - [ ] Documentación completa de uso (Keycloak + librería)
@@ -79,4 +80,4 @@ Un desarrollador que crea un nuevo servidor MCP solo tiene que preocuparse por l
 | `Audience` opcional en `McpAuthOptions` | DCR devuelve `client_id`, no `audience`; el servidor configura audience separado | ✓ v1.0 |
 
 ---
-*Last updated: 2026-03-23 — Milestone v1.1 Developer Experience started*
+*Last updated: 2026-03-23 — Phase 05 complete: XML docs + NuGet package build*
