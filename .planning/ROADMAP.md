@@ -36,12 +36,11 @@ Full archive: `.planning/milestones/v1.0-ROADMAP.md`
 **Success Criteria** (what must be TRUE):
   1. Al abrir cualquier tipo o miembro publico de McpAuth en un IDE, aparecen comentarios XML con descripcion, parametros y ejemplos relevantes
   2. `dotnet pack src/McpAuth` genera un archivo `.nupkg` sin errores y el package contiene el XML de documentacion
-  3. El `.nupkg` tiene metadata completo: id, version, descripcion, licencia, y URL del repositorio (verificable con `dotnet nuget inspect` o unzip)
-**Plans**: TBD
+  3. El `.nupkg` tiene metadata completo: id, version, descripcion, licencia, y URL del repositorio (verificable con unzip)
+**Plans**: 1 plan
 
 Plans:
-- [ ] 05-01: TBD
-- [ ] 05-02: TBD
+- [ ] 05-01-PLAN.md -- XML docs en DcrResponse + metadata de package en csproj + LICENSE + verificacion dotnet pack
 
 ### Phase 06: Developer Onboarding and Publishing
 **Goal**: Un desarrollador nuevo puede descubrir la libreria, entender como usarla, configurar Keycloak desde cero, e instalar el package en su proyecto
@@ -71,5 +70,5 @@ Phases execute in numeric order: 5 -> 6
 | 02. Discovery, Token Validation, DI | v1.0 | 2/2 | Complete | 2026-03-22 |
 | 03. Tool-Level Authorization and DCR | v1.0 | 4/4 | Complete | 2026-03-22 |
 | 04. Demo Server and E2E Validation | v1.0 | 2/2 | Complete | 2026-03-23 |
-| 05. API Documentation and Package Build | v1.1 | 0/? | Not started | - |
+| 05. API Documentation and Package Build | v1.1 | 0/1 | Not started | - |
 | 06. Developer Onboarding and Publishing | v1.1 | 0/? | Not started | - |
