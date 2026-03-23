@@ -22,9 +22,24 @@ Un desarrollador que crea un nuevo servidor MCP solo tiene que preocuparse por l
 - ✓ **Tools pública y protegida coexisten** — `roll_d6` pública, `roll_xdy` con `[McpAuthorize(Scope = "dice:roll")]`, sin `RequireAuthorization` global. — v1.0
 - ✓ **Demo server funcional end-to-end** — DiceServer validado E2E: DCR → token con `dice:roll` scope + `aud=dice-server` → tool pública → tool protegida. 5/5 checks pasan contra `auth.aretaslab.tech`. — v1.0
 
+## Current Milestone: v1.1 Developer Experience
+
+**Goal:** Hacer la librería consumible por otros desarrolladores — package publicado, API documentada, y guía completa para configurar Keycloak y arrancar un servidor MCP protegido.
+
+**Target features:**
+- NuGet package publicado en GitHub Packages (publicación manual con script)
+- Comentarios XML `///` en toda la API pública de McpAuth
+- README con quickstart y DiceServer como referencia de implementación
+- Scripts Keycloak para crear realm y habilitar DCR anónimo desde cero
+- Documentación de uso (Keycloak setup + integración librería)
+
 ### Active
 
-- [ ] Publicar librería como NuGet package con documentación XML
+- [ ] Publicar McpAuth como NuGet package en GitHub Packages
+- [ ] XML doc comments en toda la API pública de McpAuth
+- [ ] README quickstart para nuevos desarrolladores
+- [ ] Scripts Keycloak para crear realm con DCR anónimo habilitado
+- [ ] Documentación completa de uso (Keycloak + librería)
 - [ ] Soporte para múltiples authorization servers (multi-tenant)
 - [ ] Logging estructurado configurable de eventos de auth
 - [ ] Health check endpoint que verifica conectividad con el Authorization Server
@@ -64,4 +79,4 @@ Un desarrollador que crea un nuevo servidor MCP solo tiene que preocuparse por l
 | `Audience` opcional en `McpAuthOptions` | DCR devuelve `client_id`, no `audience`; el servidor configura audience separado | ✓ v1.0 |
 
 ---
-*Last updated: 2026-03-23 after v1.0 MVP milestone — full OAuth2 MCP flow validated E2E. 87+ tests passing.*
+*Last updated: 2026-03-23 — Milestone v1.1 Developer Experience started*
