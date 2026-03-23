@@ -54,9 +54,9 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 06-01-PLAN.md -- README.md quickstart end-to-end + .env.example + .gitignore update
+- [x] 06-01-PLAN.md -- README.md quickstart end-to-end + .env.example + .gitignore update
 - [ ] 06-02-PLAN.md -- docs/usage.md guia avanzada con opciones, arquitectura, verificacion y troubleshooting
-- [ ] 06-03-PLAN.md -- keycloak-create-realm.sh idempotente + publish-nuget.sh pipeline de publicacion
+- [x] 06-03-PLAN.md -- keycloak-create-realm.sh idempotente + publish-nuget.sh pipeline de publicacion
 
 ## Progress
 
@@ -71,4 +71,4 @@ Phases execute in numeric order: 5 -> 6
 | 03. Tool-Level Authorization and DCR | v1.0 | 4/4 | Complete | 2026-03-22 |
 | 04. Demo Server and E2E Validation | v1.0 | 2/2 | Complete | 2026-03-23 |
 | 05. API Documentation and Package Build | v1.1 | 0/1 | Complete    | 2026-03-23 |
-| 06. Developer Onboarding and Publishing | v1.1 | 0/3 | Not started | - |
+| 06. Developer Onboarding and Publishing | v1.1 | 2/3 | In Progress|  |

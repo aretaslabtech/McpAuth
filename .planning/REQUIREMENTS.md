@@ -15,7 +15,7 @@
 ### Documentacion
 
 - [x] **DOC-01**: Todos los tipos y miembros publicos de `McpAuth` tienen comentarios XML `///` (IntelliSense completo)
-- [ ] **DOC-02**: `README.md` incluye quickstart: instalar package, llamar `AddMcpOAuth2()`, decorar tool con `[McpAuthorize]`, referencia al DiceServer
+- [x] **DOC-02**: `README.md` incluye quickstart: instalar package, llamar `AddMcpOAuth2()`, decorar tool con `[McpAuthorize]`, referencia al DiceServer
 - [ ] **DOC-03**: `docs/usage.md` cubre el flujo completo: que es la libreria, como integrarla, como verificar que funciona
 
 ### Keycloak Scripts
@@ -48,7 +48,7 @@
 | PKG-03 | Phase 06 | Pending |
 | PKG-04 | Phase 06 | Pending |
 | DOC-01 | Phase 05 | Complete |
-| DOC-02 | Phase 06 | Pending |
+| DOC-02 | Phase 06 | Complete |
 | DOC-03 | Phase 06 | Pending |
 | KC-01 | Phase 06 | Pending |
 | KC-02 | Phase 06 | Pending |
