@@ -2,10 +2,10 @@
 gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: Developer Experience
-status: defining requirements
+status: ready to plan
 last_updated: "2026-03-23T00:00:00.000Z"
 progress:
-  total_phases: 0
+  total_phases: 2
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -18,41 +18,37 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-23)
 
 **Core value:** Un desarrollador que crea un nuevo servidor MCP solo tiene que preocuparse por la logica de sus tools -- la autenticacion OAuth2 completa ya esta resuelta en la libreria.
-**Current focus:** Milestone v1.1 — defining requirements
+**Current focus:** Phase 05 -- API Documentation and Package Build
 
 ## Current Position
 
-Phase: Not started (defining requirements)
-Plan: —
+Phase: 05 of 06 (API Documentation and Package Build)
+Plan: --
+Status: Ready to plan
+Last activity: 2026-03-23 -- Roadmap created for v1.1
+
+Progress: [░░░░░░░░░░] 0%
 
 ## Performance Metrics
 
-**Velocity:**
+**Velocity (from v1.0):**
 
-- Total plans completed: 0
-- Average duration: -
-- Total execution time: 0 hours
+- Total plans completed: 12
+- Average duration: ~6 min
+- Total execution time: ~1.2 hours
 
-**By Phase:**
+**By Phase (v1.1):**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | - | - | - | - |
 
-**Recent Trend:**
+**Recent Trend (v1.0):**
 
-- Last 5 plans: -
-- Trend: -
+- Last 5 plans: 6min, 4min, 4min, 24min, 2min
+- Trend: Variable (Phase 03 P03 outlier at 24min)
 
 *Updated after each plan completion*
-| Phase 01 P01 | 5min | 1 tasks | 9 files |
-| Phase 01.1 P01 | 2min | 2 tasks | 4 files |
-| Phase 01.1 P02 | 1min | 2 tasks | 0 files |
-| Phase 02 P01 | 6min | 2 tasks | 8 files |
-| Phase 02 P02 | 4min | 2 tasks | 7 files |
-| Phase 03 P02 | 4min | 2 tasks | 8 files |
-| Phase 03 P03 | 24min | 2 tasks | 7 files |
-| Phase 03 P04 | 2min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -61,27 +57,8 @@ Plan: —
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
-- [Roadmap]: 4-phase structure derived from requirement clusters (INFRA+DCR spike, DISC+TOKEN+DI, AUTH+DCR impl, DEMO)
-- [Roadmap]: DCR spike placed in Phase 1 as a blocker-resolution task before library implementation begins
-- [Phase 01]: ModelContextProtocol.AspNetCore conditionally referenced for net9.0 only (does not support netstandard2.0)
-- [Phase 01]: Solution file manually written with deterministic GUIDs (dotnet CLI unavailable in sandbox)
-- [Phase 01.1]: KC_HOSTNAME set to full URL https://auth.aretaslab.tech for correct OIDC discovery behind Cloudflare Tunnel
-- [Phase 01.1]: auth.aretaslab.tech established as canonical issuer URL for all phases
-- [Phase 01.1]: Realm mcp-dice with Trusted Hosts removed enables anonymous DCR (RFC 7591)
-- [Phase 02]: ProtectedResourceMetadata uses string properties (not Uri) matching MCP SDK 1.1.0 types
-- [Phase 02]: Test project uses Microsoft.NET.Sdk.Web to access ASP.NET Core shared framework types
-- [Phase 02]: JwtBearer NuGet package required explicitly (not included in FrameworkReference Microsoft.AspNetCore.App)
-- [Phase 02]: MapMcp() without arguments maps to root path (/), not /mcp
-- [Phase 03]: InternalsVisibleTo for McpAuth.Tests to access internal DCR types
-- [Phase 03]: IHostedService (not BackgroundService) for DCR -- StartAsync completes before Kestrel
-- [Phase 03]: OIDC discovery resolves registration_endpoint dynamically, never hardcoded
-- [Phase 03]: McpAuthOptions registered as singleton for DCR mutation; AudienceValidator reads dynamically from options
-- [Phase 03]: Per-tool auth via WithRequestFilters+AddAuthorizationFilters replaces global RequireAuthorization
-- [Phase 03]: IHttpContextAccessor bridge pattern: scoped factory reads HttpContext.Items[McpAuthContext] with null fallback
-
-### Roadmap Evolution
-
-- Phase 01.1 inserted after Phase 1: Provisionar Keycloak + Cloudflare Tunnel para auth.aretaslab.tech (URGENT)
+- [Roadmap v1.1]: 2-phase structure -- Phase 05 (docs+packaging internals) then Phase 06 (onboarding+publishing+scripts)
+- [Roadmap v1.1]: PKG-03/PKG-04 grouped with DOC-02/DOC-03/KC-01/KC-02 in Phase 06 since publish depends on package build from Phase 05
 
 ### Pending Todos
 
@@ -89,8 +66,7 @@ None yet.
 
 ### Blockers/Concerns
 
-- LogTo DCR anonymous support is LOW confidence -- must be resolved first task of Phase 1
-- MCP C# SDK tool dispatch interceptor API is LOW confidence -- must be verified hands-on in Phase 1
+None. v1.0 shipped clean, Keycloak productive at auth.aretaslab.tech.
 
 ### Quick Tasks Completed
 
@@ -100,6 +76,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-22T08:53:51.283Z
-Stopped at: Completed 03-04-PLAN.md
+Last session: 2026-03-23
+Stopped at: Roadmap created for v1.1 Developer Experience
 Resume file: None
