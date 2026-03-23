@@ -35,3 +35,6 @@ deploy/keycloak/.env
 # Claude Code local config (contains credentials)
 .mcp.json
 .claude/settings.local.json
+
+# Publishing credentials
+.env
