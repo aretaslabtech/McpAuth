@@ -4,12 +4,12 @@ milestone: v1.0
 milestone_name: milestone
 status: unknown
 stopped_at: Completed 03-04-PLAN.md
-last_updated: "2026-03-22T08:57:20.306Z"
+last_updated: "2026-03-23T11:32:48.993Z"
 progress:
   total_phases: 5
   completed_phases: 4
-  total_plans: 10
-  completed_plans: 10
+  total_plans: 12
+  completed_plans: 11
 ---
 
 # Project State
@@ -19,12 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-20)
 
 **Core value:** Un desarrollador que crea un nuevo servidor MCP solo tiene que preocuparse por la logica de sus tools -- la autenticacion OAuth2 completa ya esta resuelta en la libreria.
-**Current focus:** Phase 03 — tool-level-authorization-and-dcr
+**Current focus:** Phase 04 — demo-server-and-end-to-end-validation
 
 ## Current Position
 
-Phase: 4
-Plan: Not started
+Phase: 04 (demo-server-and-end-to-end-validation) — EXECUTING
+Plan: 1 of 2
 
 ## Performance Metrics
 
