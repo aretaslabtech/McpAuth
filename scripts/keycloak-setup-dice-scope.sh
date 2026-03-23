@@ -57,5 +57,30 @@ HTTP_CODE=$(curl -sf -o /dev/null -w "%{http_code}" -X PUT \
   -H "Authorization: Bearer $ADMIN_TOKEN" || echo "409")
 echo "    Default scope assignment: HTTP $HTTP_CODE"
 
+echo "==> Adding audience mapper (aud=dice-server) to dice:roll scope..."
+MAPPER_EXISTS=$(curl -sf -H "Authorization: Bearer $ADMIN_TOKEN" \
+  "$KC_URL/admin/realms/$KC_REALM/client-scopes/$SCOPE_ID/protocol-mappers/models" \
+  | jq -r '.[] | select(.name=="dice-server-audience") | .id')
+
+if [ -n "$MAPPER_EXISTS" ]; then
+  echo "    Audience mapper already exists. Skipping."
+else
+  curl -sf -X POST "$KC_URL/admin/realms/$KC_REALM/client-scopes/$SCOPE_ID/protocol-mappers/models" \
+    -H "Authorization: Bearer $ADMIN_TOKEN" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "name": "dice-server-audience",
+      "protocol": "openid-connect",
+      "protocolMapper": "oidc-audience-mapper",
+      "config": {
+        "included.client.audience": "",
+        "included.custom.audience": "dice-server",
+        "access.token.claim": "true",
+        "id.token.claim": "false"
+      }
+    }' > /dev/null
+  echo "    Audience mapper created (aud=dice-server)."
+fi
+
 echo ""
 echo "=== dice:roll scope configured in realm $KC_REALM ==="
