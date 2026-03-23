@@ -9,7 +9,7 @@
 
 - [x] **PKG-01**: El package `McpAuth` se publica en GitHub Packages con metadata completo (id, version, descripcion, licencia, URL del repo)
 - [x] **PKG-02**: `dotnet pack` genera el `.nupkg` correctamente con los docs XML incluidos
-- [ ] **PKG-03**: Script `scripts/publish-nuget.sh` empaqueta y publica al feed de GitHub Packages
+- [x] **PKG-03**: Script `scripts/publish-nuget.sh` empaqueta y publica al feed de GitHub Packages
 - [ ] **PKG-04**: Un nuevo proyecto puede instalar el package con `dotnet add package McpAuth --source github`
 
 ### Documentacion
@@ -20,8 +20,8 @@
 
 ### Keycloak Scripts
 
-- [ ] **KC-01**: `scripts/keycloak-create-realm.sh` crea un realm desde cero con DCR anonimo habilitado (elimina Trusted Hosts policy)
-- [ ] **KC-02**: El script es idempotente: si el realm ya existe, verifica su configuracion sin fallar
+- [x] **KC-01**: `scripts/keycloak-create-realm.sh` crea un realm desde cero con DCR anonimo habilitado (elimina Trusted Hosts policy)
+- [x] **KC-02**: El script es idempotente: si el realm ya existe, verifica su configuracion sin fallar
 
 ## v2 Requirements
 
@@ -45,13 +45,13 @@
 |-------------|-------|--------|
 | PKG-01 | Phase 05 | Complete |
 | PKG-02 | Phase 05 | Complete |
-| PKG-03 | Phase 06 | Pending |
+| PKG-03 | Phase 06 | Complete |
 | PKG-04 | Phase 06 | Pending |
 | DOC-01 | Phase 05 | Complete |
 | DOC-02 | Phase 06 | Complete |
 | DOC-03 | Phase 06 | Pending |
-| KC-01 | Phase 06 | Pending |
-| KC-02 | Phase 06 | Pending |
+| KC-01 | Phase 06 | Complete |
+| KC-02 | Phase 06 | Complete |
 
 **Coverage:**
 - v1.1 requirements: 9 total
