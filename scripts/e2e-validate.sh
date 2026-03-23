@@ -59,9 +59,9 @@ else
   check "Token contains dice:roll scope" "scope claim = $TOKEN_SCOPES"
 fi
 
-# Step 3: Initialize MCP session (capture session ID)
+# Step 3: Initialize anonymous MCP session (for public/unauth tests)
 echo ""
-echo "--- Step 3: Initialize MCP session ---"
+echo "--- Step 3: Initialize anonymous MCP session ---"
 INIT_HEADERS=$(mktemp)
 INIT_RESPONSE=$(curl -sf -D "$INIT_HEADERS" -X POST "$MCP_URL/" \
   -H "Content-Type: application/json" \
@@ -72,18 +72,12 @@ rm -f "$INIT_HEADERS"
 echo "  Session ID: ${SESSION_ID:-<none>}"
 echo "  Init response: $(echo "$INIT_RESPONSE" | head -c 200)"
 
-# Send notifications/initialized to complete handshake
 if [ -n "$SESSION_ID" ]; then
   curl -sf -X POST "$MCP_URL/" \
     -H "Content-Type: application/json" \
     -H "Accept: application/json, text/event-stream" \
     -H "Mcp-Session-Id: $SESSION_ID" \
     -d '{"jsonrpc":"2.0","method":"notifications/initialized","params":{}}' > /dev/null || true
-fi
-
-MCP_SESSION_HEADER=""
-if [ -n "$SESSION_ID" ]; then
-  MCP_SESSION_HEADER="-H \"Mcp-Session-Id: $SESSION_ID\""
 fi
 
 # Step 4: Call roll_d6 (public, no token)
@@ -96,10 +90,10 @@ D6_RESPONSE=$(curl -sf -X POST "$MCP_URL/" \
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"roll_d6","arguments":{}}}')
 echo "  Response: $D6_RESPONSE"
 
-if echo "$D6_RESPONSE" | grep -q '"result"'; then
+if echo "$D6_RESPONSE" | grep -q '"result"' && ! echo "$D6_RESPONSE" | grep -q '"isError":true'; then
   check "roll_d6 without auth returns result" "PASS"
 else
-  check "roll_d6 without auth returns result" "no result in response"
+  check "roll_d6 without auth returns result" "unexpected: $D6_RESPONSE"
 fi
 
 # Step 5: Call roll_xd_y WITHOUT token (should fail)
@@ -118,23 +112,42 @@ else
   check "roll_xd_y without auth returns auth error" "did not get auth error: $NOAUTH_RESPONSE"
 fi
 
-# Step 6: Call roll_xd_y WITH valid token (should succeed)
+# Step 6: New authenticated session + call roll_xd_y WITH valid token (should succeed)
+# A new session is required: the MCP SDK enforces user consistency within a session,
+# so we cannot reuse the anonymous session for an authenticated call.
 echo ""
-echo "--- Step 6: Call roll_xd_y WITH Bearer token (should succeed) ---"
+echo "--- Step 6: Call roll_xd_y WITH Bearer token (new authenticated session) ---"
+AUTH_INIT_HEADERS=$(mktemp)
+curl -sf -D "$AUTH_INIT_HEADERS" -X POST "$MCP_URL/" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "Authorization: Bearer $TOKEN" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"e2e-auth","version":"1.0"}}}' > /dev/null
+AUTH_SESSION_ID=$(grep -i "mcp-session-id" "$AUTH_INIT_HEADERS" | tr -d '\r' | awk '{print $2}')
+rm -f "$AUTH_INIT_HEADERS"
+echo "  Auth session ID: ${AUTH_SESSION_ID:-<none>}"
+
+if [ -n "$AUTH_SESSION_ID" ]; then
+  curl -sf -X POST "$MCP_URL/" \
+    -H "Content-Type: application/json" \
+    -H "Accept: application/json, text/event-stream" \
+    -H "Authorization: Bearer $TOKEN" \
+    -H "Mcp-Session-Id: $AUTH_SESSION_ID" \
+    -d '{"jsonrpc":"2.0","method":"notifications/initialized","params":{}}' > /dev/null || true
+fi
+
 AUTH_RESPONSE=$(curl -sf -X POST "$MCP_URL/" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -H "Authorization: Bearer $TOKEN" \
-  ${SESSION_ID:+-H "Mcp-Session-Id: $SESSION_ID"} \
-  -d '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"roll_xd_y","arguments":{"x":3,"y":6}}}')
+  ${AUTH_SESSION_ID:+-H "Mcp-Session-Id: $AUTH_SESSION_ID"} \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"roll_xd_y","arguments":{"x":3,"y":6}}}')
 echo "  Response: $AUTH_RESPONSE"
 
-if echo "$AUTH_RESPONSE" | grep -q '"rolls"'; then
-  check "roll_xd_y with valid token returns dice results" "PASS"
-elif echo "$AUTH_RESPONSE" | grep -q '"result"'; then
+if echo "$AUTH_RESPONSE" | grep -q '"result"' && ! echo "$AUTH_RESPONSE" | grep -q '"isError":true'; then
   check "roll_xd_y with valid token returns dice results" "PASS"
 else
-  check "roll_xd_y with valid token returns dice results" "unexpected response: $AUTH_RESPONSE"
+  check "roll_xd_y with valid token returns dice results" "unexpected: $AUTH_RESPONSE"
 fi
 
 # Step 7: Check PRM metadata
