@@ -7,14 +7,14 @@
 
 ### Package
 
-- [ ] **PKG-01**: El package `McpAuth` se publica en GitHub Packages con metadata completo (id, version, descripcion, licencia, URL del repo)
-- [ ] **PKG-02**: `dotnet pack` genera el `.nupkg` correctamente con los docs XML incluidos
+- [x] **PKG-01**: El package `McpAuth` se publica en GitHub Packages con metadata completo (id, version, descripcion, licencia, URL del repo)
+- [x] **PKG-02**: `dotnet pack` genera el `.nupkg` correctamente con los docs XML incluidos
 - [ ] **PKG-03**: Script `scripts/publish-nuget.sh` empaqueta y publica al feed de GitHub Packages
 - [ ] **PKG-04**: Un nuevo proyecto puede instalar el package con `dotnet add package McpAuth --source github`
 
 ### Documentacion
 
-- [ ] **DOC-01**: Todos los tipos y miembros publicos de `McpAuth` tienen comentarios XML `///` (IntelliSense completo)
+- [x] **DOC-01**: Todos los tipos y miembros publicos de `McpAuth` tienen comentarios XML `///` (IntelliSense completo)
 - [ ] **DOC-02**: `README.md` incluye quickstart: instalar package, llamar `AddMcpOAuth2()`, decorar tool con `[McpAuthorize]`, referencia al DiceServer
 - [ ] **DOC-03**: `docs/usage.md` cubre el flujo completo: que es la libreria, como integrarla, como verificar que funciona
 
@@ -43,11 +43,11 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PKG-01 | Phase 05 | Pending |
-| PKG-02 | Phase 05 | Pending |
+| PKG-01 | Phase 05 | Complete |
+| PKG-02 | Phase 05 | Complete |
 | PKG-03 | Phase 06 | Pending |
 | PKG-04 | Phase 06 | Pending |
-| DOC-01 | Phase 05 | Pending |
+| DOC-01 | Phase 05 | Complete |
 | DOC-02 | Phase 06 | Pending |
 | DOC-03 | Phase 06 | Pending |
 | KC-01 | Phase 06 | Pending |

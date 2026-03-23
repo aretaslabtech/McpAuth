@@ -40,7 +40,7 @@ Full archive: `.planning/milestones/v1.0-ROADMAP.md`
 **Plans**: 1 plan
 
 Plans:
-- [ ] 05-01-PLAN.md -- XML docs en DcrResponse + metadata de package en csproj + LICENSE + verificacion dotnet pack
+- [x] 05-01-PLAN.md -- XML docs en DcrResponse + metadata de package en csproj + LICENSE + verificacion dotnet pack
 
 ### Phase 06: Developer Onboarding and Publishing
 **Goal**: Un desarrollador nuevo puede descubrir la libreria, entender como usarla, configurar Keycloak desde cero, e instalar el package en su proyecto
