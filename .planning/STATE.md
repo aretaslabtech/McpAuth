@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: Developer Experience
 status: unknown
-stopped_at: Completed 06-03-PLAN.md
-last_updated: "2026-03-23T21:08:51.988Z"
+stopped_at: Completed 06-02-PLAN.md
+last_updated: "2026-03-23T21:09:31.744Z"
 progress:
   total_phases: 2
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 4
-  completed_plans: 3
+  completed_plans: 4
 ---
 
 # Project State
@@ -49,6 +49,7 @@ Plan: 3 of 3
 | Phase 05 P01 | 2 | 2 tasks | 4 files |
 | Phase 06 P01 | 2min | 2 tasks | 3 files |
 | Phase 06 P03 | 2min | 2 tasks | 2 files |
+| Phase 06 P02 | 2min | 1 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -63,6 +64,7 @@ Recent decisions affecting current work:
 - [Phase 05]: PackageLicenseExpression MIT (not PackageLicenseFile) per D-06 decision
 - [Phase 06]: README assumes reader knows MCP (D-01); quickstart uses hardcoded values for clarity
 - [Phase 06]: Keycloak script uses generic env vars (KC_REALM, KC_AUDIENCE, KC_SCOPE) for reuse across any MCP server
+- [Phase 06]: Derived verification curl commands from e2e-validate.sh for consistency
 
 ### Pending Todos
 
@@ -80,6 +82,6 @@ None. v1.0 shipped clean, Keycloak productive at auth.aretaslab.tech.
 
 ## Session Continuity
 
-Last session: 2026-03-23T21:08:51.983Z
-Stopped at: Completed 06-03-PLAN.md
+Last session: 2026-03-23T21:09:31.739Z
+Stopped at: Completed 06-02-PLAN.md
 Resume file: None
