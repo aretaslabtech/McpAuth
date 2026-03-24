@@ -23,24 +23,22 @@ Un desarrollador que crea un nuevo servidor MCP solo tiene que preocuparse por l
 - ✓ **Demo server funcional end-to-end** — DiceServer validado E2E: DCR → token con `dice:roll` scope + `aud=dice-server` → tool pública → tool protegida. 5/5 checks pasan contra `auth.aretaslab.tech`. — v1.0
 - ✓ **XML doc comments en toda la API pública de McpAuth** — `DcrResponse` documentado, `WarningsAsErrors=CS1591` garantiza cobertura completa. — v1.1 (Phase 05)
 - ✓ **NuGet package buildeable con metadata correcto** — `Aretaslab.McpAuth` v1.1.0 con PackageId, licencia MIT, URLs de repo, y `McpAuth.xml` incluido en el `.nupkg`. — v1.1 (Phase 05)
+- ✓ **README end-to-end completo** — Quickstart en 6 pasos (Keycloak, install, configure, decorate, run, verify). Audiencia: desarrollador que conoce MCP. Texto limpio sin badges. — v1.1 (Phase 06)
+- ✓ **docs/usage.md guía avanzada** — 505 líneas: todas las opciones `McpAuthOptions`, arquitectura interna (DCR + filtro), verificación con curl, troubleshooting, feed GitHub Packages. — v1.1 (Phase 06)
+- ✓ **`scripts/keycloak-create-realm.sh` idempotente** — Crea realm + elimina Trusted Hosts + scope + mapper, parametrizable via env vars, re-verifica y corrige, imprime endpoints al final. — v1.1 (Phase 06)
+- ✓ **`scripts/publish-nuget.sh` pipeline completo** — build → test → bump patch version → pack → push a GitHub Packages. Credenciales via `.env`. — v1.1 (Phase 06)
 
-## Current Milestone: v1.1 Developer Experience
+## Milestone v1.1 Developer Experience — COMPLETO
 
 **Goal:** Hacer la librería consumible por otros desarrolladores — package publicado, API documentada, y guía completa para configurar Keycloak y arrancar un servidor MCP protegido.
 
-**Target features:**
-- NuGet package publicado en GitHub Packages (publicación manual con script)
-- Comentarios XML `///` en toda la API pública de McpAuth
-- README con quickstart y DiceServer como referencia de implementación
-- Scripts Keycloak para crear realm y habilitar DCR anónimo desde cero
-- Documentación de uso (Keycloak setup + integración librería)
+**Validado en Phase 06 (2026-03-24).** Todos los requisitos DOC-02, DOC-03, KC-01, KC-02, PKG-03, PKG-04 verificados. 12/12 must-haves pasados.
 
-### Active
+### Pendiente (UAT manual con entorno real)
 
-- [ ] Publicar McpAuth como NuGet package en GitHub Packages
-- [ ] README quickstart para nuevos desarrolladores
-- [ ] Scripts Keycloak para crear realm con DCR anónimo habilitado
-- [ ] Documentación completa de uso (Keycloak + librería)
+- [ ] Publicar `Aretaslab.McpAuth` a GitHub Packages con `scripts/publish-nuget.sh` (requiere PAT con `write:packages`)
+- [ ] Verificar que el package es instalable con `dotnet add package Aretaslab.McpAuth --source github`
+- [ ] Ejecutar `scripts/keycloak-create-realm.sh` en `auth.aretaslab.tech` con realm nuevo y verificar idempotencia
 - [ ] Soporte para múltiples authorization servers (multi-tenant)
 - [ ] Logging estructurado configurable de eventos de auth
 - [ ] Health check endpoint que verifica conectividad con el Authorization Server
