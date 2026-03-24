@@ -3,6 +3,17 @@ using McpAuth.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.WithOrigins("https://chatgpt.com", "https://chat.openai.com")
+              .AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials();
+    });
+});
+
 builder.Services.AddMcpOAuth2(options =>
 {
     options.AuthServerUrl = builder.Configuration.GetValue<string>("McpAuth:AuthServerUrl")
@@ -10,7 +21,7 @@ builder.Services.AddMcpOAuth2(options =>
     options.Audience = builder.Configuration.GetValue<string>("McpAuth:Audience")
         ?? "dice-server";
     options.ServerUrl = builder.Configuration.GetValue<string>("McpAuth:ServerUrl")
-        ?? "http://localhost:3000";
+        ?? "https://mcp-dice.aretaslab.tech";
     options.ScopesSupported = ["dice:roll"];
 });
 
@@ -25,6 +36,7 @@ builder.Services.AddMcpServer()
 
 var app = builder.Build();
 
+app.UseCors();
 app.MapMcpOAuth2Metadata();
 app.MapMcp();
 

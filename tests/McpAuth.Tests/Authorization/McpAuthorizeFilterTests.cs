@@ -188,13 +188,24 @@ public class McpAuthorizeFilterTests
 
         var primitive = new TestMcpServerPrimitive(metadata);
 
-        return new RequestContext<CallToolRequestParams>(
-            server: null!,
-            @params: new CallToolRequestParams { Name = "test-tool" })
-        {
-            User = user,
-            MatchedPrimitive = primitive
-        };
+        // McpServer is abstract and RequestContext's ctor validates non-null server.
+        // Use GetUninitializedObject + set the JsonRpcMessage backing field so that
+        // User/Items property setters (which store data in the JsonRpcMessage context) work.
+        var context = (RequestContext<CallToolRequestParams>)
+            System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(
+                typeof(RequestContext<CallToolRequestParams>));
+
+        var msgCtxType = typeof(RequestContext<CallToolRequestParams>).BaseType!;
+        var jsonRpcField = msgCtxType.GetField(
+            "<JsonRpcMessage>k__BackingField",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
+        jsonRpcField.SetValue(context, new JsonRpcRequest { Method = "tools/call" });
+
+        context.Params = new CallToolRequestParams { Name = "test-tool" };
+        context.User = user;
+        context.MatchedPrimitive = primitive;
+
+        return context;
     }
 
     /// <summary>
