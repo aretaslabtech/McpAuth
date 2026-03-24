@@ -122,11 +122,24 @@ public static class McpOAuth2ServiceCollectionExtensions
         })
         .AddMcp(mcpOptions =>
         {
+            // Store the auth server URL for use in the event handler
+            var authServerUrl = options.AuthServerUrl;
+
+            // Set basic ResourceMetadata - the MCP package will serve this
             mcpOptions.ResourceMetadata = new()
             {
                 Resource = options.ServerUrl ?? "http://localhost",
-                AuthorizationServers = { options.AuthServerUrl },
+                AuthorizationServers = { authServerUrl },
                 ScopesSupported = options.ScopesSupported ?? ["mcp:tools"]
+            };
+
+            // Use OnResourceMetadataRequest event to modify the JSON response
+            // This event is called before serializing the metadata
+            mcpOptions.Events.OnResourceMetadataRequest = context =>
+            {
+                // Store registration_endpoint in HttpContext.Items for later use
+                context.HttpContext.Items["__McpRegistrationEndpoint"] = $"{authServerUrl}/clients-registrations/openid-connect";
+                return Task.CompletedTask;
             };
         });
 

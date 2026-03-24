@@ -51,4 +51,17 @@ public class ProtectedResourceMetadataTests : IntegrationTestBase
         Assert.True(doc.RootElement.TryGetProperty("resource", out var resource));
         Assert.False(string.IsNullOrWhiteSpace(resource.GetString()));
     }
+
+    [Fact]
+    public async Task GetPrm_ContainsRegistrationEndpoint()
+    {
+        var response = await Client.GetAsync("/.well-known/oauth-protected-resource");
+        var json = await response.Content.ReadAsStringAsync();
+        var doc = JsonDocument.Parse(json);
+
+        Assert.True(doc.RootElement.TryGetProperty("registration_endpoint", out var regEndpoint));
+        var endpoint = regEndpoint.GetString();
+        Assert.False(string.IsNullOrWhiteSpace(endpoint));
+        Assert.Contains("clients-registrations/openid-connect", endpoint);
+    }
 }

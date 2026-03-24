@@ -37,7 +37,7 @@ builder.Services.AddMcpServer()
 var app = builder.Build();
 
 app.UseCors();
-app.MapMcpOAuth2Metadata();
+app.UseMcpOAuth2();  // Wire auth middleware with PRM injection (RFC 7591 compliance)
 app.MapMcp();
 
 app.Run("http://localhost:3000");
